@@ -20,7 +20,7 @@
     "entity.CreeperMixin",
     "entity.EndCrystalMixin",
     "entity.EnderDragonEntityMixin",
-    "entity.EndermanMixin",
+    "entity.EnderManMixin",
     "entity.IronGolemMixin",
     "entity.MobMixin",
     "entity.MobRegenMixin",
