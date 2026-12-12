@@ -61,7 +61,7 @@
     "player.UnstableGroundMixin",
     "vehicle.MinecartMixin",
     "world.CaveWorldCarverMixin",
-    "world.ChestBlockEntityMixin",
+    "block.ChestBlockEntityMixin",
     "world.FarmBlockMixin",
     "world.LootTableMixin",
     "world.OreFeatureMixin",

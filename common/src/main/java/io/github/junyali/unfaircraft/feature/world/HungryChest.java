@@ -1,33 +1,22 @@
-package io.github.junyali.unfaircraft.mixin.world;
+package io.github.junyali.unfaircraft.feature.world;
 
 import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Mixin(ChestBlockEntity.class)
-public class ChestBlockEntityMixin {
-	@Inject(
-			method = "startOpen",
-			at = @At("TAIL")
-	)
-	private void onChestOpen(Player player, CallbackInfo ci) {
+public final class HungryChest {
+	public static void onOpen(ChestBlockEntity chest) {
 		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.CHEST.enabled)) {
 			return;
 		}
 
-		ChestBlockEntity chest = (ChestBlockEntity) (Object) this;
 		Level level = chest.getLevel();
 
 		if (level != null && !level.isClientSide() && level.random.nextFloat() < UnfaircraftConfig.CHEST.eatChance.get().floatValue()) {
