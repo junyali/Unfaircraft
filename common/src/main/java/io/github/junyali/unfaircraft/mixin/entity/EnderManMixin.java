@@ -18,7 +18,7 @@ public abstract class EnderManMixin {
 			method = "aiStep",
 			at = @At("HEAD")
 	)
-	private void proximityAggro(CallbackInfo ci) {
+	private void unfaircraft$aiStep(CallbackInfo ci) {
 		EndermanAggro.tick((EnderMan) (Object) this);
 	}
 }
