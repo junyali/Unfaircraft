@@ -59,7 +59,7 @@
     "player.SetFireMixin",
     "player.TotemMixin",
     "player.UnstableGroundMixin",
-    "vehicle.MinecartMixin",
+    "entity.AbstractMinecartMixin",
     "world.CaveWorldCarverMixin",
     "block.ChestBlockEntityMixin",
     "block.FarmBlockMixin",
