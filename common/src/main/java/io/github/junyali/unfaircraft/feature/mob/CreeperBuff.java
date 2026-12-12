@@ -18,6 +18,8 @@ public final class CreeperBuff {
 				swell = maxSwell;
 			}
 		}
+
+		return swell;
 	}
 
 	public static float modifyExplosionRadius(float originalRadius) {
