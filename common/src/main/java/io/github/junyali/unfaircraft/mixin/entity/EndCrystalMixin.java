@@ -1,6 +1,6 @@
 package io.github.junyali.unfaircraft.mixin.entity;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.feature.mob.EndCrystalBuff;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
@@ -20,7 +20,7 @@ public abstract class EndCrystalMixin {
 					target = "Lnet/minecraft/world/level/Level;explode(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;Lnet/minecraft/world/level/ExplosionDamageCalculator;DDDFZLnet/minecraft/world/level/Level$ExplosionInteraction;)Lnet/minecraft/world/level/Explosion;"
 			)
 	)
-	private Explosion unfaircraft$modifyCrystalExplosion(
+	private Explosion unfaircraft$modifyExplosion(
 			Level instance,
 			Entity source,
 			DamageSource damageSource,
@@ -32,31 +32,6 @@ public abstract class EndCrystalMixin {
 			boolean fire,
 			Level.ExplosionInteraction explosionInteraction
 	) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.END_CRYSTAL.enabled)) {
-			return instance.explode(
-					source,
-					damageSource,
-					damageCalculator,
-					x,
-					y,
-					z,
-					radius,
-					fire,
-					explosionInteraction
-			);
-		}
-
-		float modifiedPower = UnfaircraftConfig.END_CRYSTAL.explosionRadius.get().floatValue();
-		return instance.explode(
-				source,
-				damageSource,
-				damageCalculator,
-				x,
-				y,
-				z,
-				modifiedPower,
-				fire,
-				explosionInteraction
-		);
+		return instance.explode(source, damageSource, damageCalculator, x, y, z, EndCrystalBuff.explosionRadius(radius), fire, explosionInteraction);
 	}
 }
