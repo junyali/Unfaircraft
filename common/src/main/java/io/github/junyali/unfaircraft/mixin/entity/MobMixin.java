@@ -3,8 +3,6 @@ package io.github.junyali.unfaircraft.mixin.entity;
 import io.github.junyali.unfaircraft.Unfaircraft;
 import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
 import io.github.junyali.unfaircraft.platform.Services;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.DifficultyInstance;
@@ -12,12 +10,9 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.enderdragon.phases.DragonPhaseInstance;
 import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase;
@@ -25,12 +20,6 @@ import net.minecraft.world.entity.monster.Blaze;
 import net.minecraft.world.entity.monster.Ghast;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Phantom;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.DyedItemColor;
-import net.minecraft.world.item.component.Unbreakable;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
 import org.spongepowered.asm.mixin.Mixin;
@@ -59,21 +48,7 @@ public abstract class MobMixin {
 
 		Mob mob = (Mob) (Object) this;
 
-		if (mob instanceof IronGolem) {
-			if (UnfaircraftConfig.isEnabled(UnfaircraftConfig.IRON_GOLEM.enabled)) {
-				ItemStack boots = new ItemStack((Items.LEATHER_BOOTS));
-				boots.enchant(
-						level.registryAccess()
-								.registryOrThrow(Registries.ENCHANTMENT)
-								.getHolderOrThrow(Enchantments.DEPTH_STRIDER),
-						3
-				);
-				boots.set(DataComponents.UNBREAKABLE, new Unbreakable(true));
-				boots.set(DataComponents.DYED_COLOR, new DyedItemColor(0x00000000, false));
-				mob.setItemSlot(EquipmentSlot.FEET, boots);
-				mob.setDropChance(EquipmentSlot.FEET, 0.0F);
-			}
-		} else if (mob instanceof Phantom) {
+		if (mob instanceof Phantom) {
 			if (spawnType != MobSpawnType.NATURAL) {
 				return;
 			}
@@ -209,49 +184,7 @@ public abstract class MobMixin {
 	private void unfaircraft$initialiseAttributes(CallbackInfo ci) {
 		Mob mob = (Mob) (Object) this;
 
-		if (mob instanceof IronGolem) {
-			if (!unfaircraft$ironGolemAttributesInitialised) {
-				unfaircraft$ironGolemAttributesInitialised = true;
-
-				if (UnfaircraftConfig.isEnabled(UnfaircraftConfig.IRON_GOLEM.enabled)) {
-					AttributeInstance maxHealth = mob.getAttribute(Attributes.MAX_HEALTH);
-					if (maxHealth != null) {
-						maxHealth.setBaseValue(200.0);
-						mob.setHealth(200.0f);
-					}
-
-					AttributeInstance movementSpeed = mob.getAttribute(Attributes.MOVEMENT_SPEED);
-					if (movementSpeed != null) {
-						movementSpeed.setBaseValue(0.35);
-					}
-
-					AttributeInstance attackDamage = mob.getAttribute(Attributes.ATTACK_DAMAGE);
-					if (attackDamage != null) {
-						attackDamage.setBaseValue(20.0);
-					}
-
-					AttributeInstance attackKnockback = mob.getAttribute(Attributes.ATTACK_KNOCKBACK);
-					if (attackKnockback != null) {
-						attackKnockback.setBaseValue(2.0);
-					}
-
-					AttributeInstance interactionRange = mob.getAttribute(Attributes.ENTITY_INTERACTION_RANGE);
-					if (interactionRange != null) {
-						interactionRange.setBaseValue(6.0);
-					}
-
-					AttributeInstance waterMovement = mob.getAttribute(Attributes.WATER_MOVEMENT_EFFICIENCY);
-					if (waterMovement != null) {
-						waterMovement.setBaseValue(1.0);
-					}
-
-					AttributeInstance followRange = mob.getAttribute(Attributes.FOLLOW_RANGE);
-					if (followRange != null) {
-						followRange.setBaseValue(32.0);
-					}
-				}
-			}
-		} else if (mob instanceof Animal) {
+		if (mob instanceof Animal) {
 			if (!unfaircraft$animalAttributesInitialised) {
 				unfaircraft$animalAttributesInitialised = true;
 				if (UnfaircraftConfig.isEnabled(UnfaircraftConfig.MOB.passiveRetaliationEnabled)) {
@@ -302,14 +235,7 @@ public abstract class MobMixin {
 	private void unfaircraft$registerGoals(CallbackInfo ci) {
 		Mob self = (Mob) (Object) this;
 
-		if (self instanceof IronGolem ironGolem) {
-			if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.IRON_GOLEM.enabled)) {
-				return;
-			}
-
-			ironGolem.goalSelector.addGoal(0, new FloatGoal(ironGolem));
-			ironGolem.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(ironGolem, Player.class, true));
-		} else if (self instanceof Animal animal) {
+		if (self instanceof Animal animal) {
 			if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.MOB.passiveRetaliationEnabled)) {
 				return;
 			}

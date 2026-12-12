@@ -1,7 +1,7 @@
 package io.github.junyali.unfaircraft.mixin.entity;
 
+import io.github.junyali.unfaircraft.feature.mob.IronGolemBuff;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.IronGolem;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -15,6 +15,6 @@ public abstract class IronGolemMixin {
 			at = @At("RETURN")
 	)
 	private static void unfaircraft$buffGolemAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
-		cir.getReturnValue().add(Attributes.WATER_MOVEMENT_EFFICIENCY, 0.0);
+		IronGolemBuff.addAttributes(cir.getReturnValue());
 	}
 }
