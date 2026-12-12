@@ -48,7 +48,7 @@ public final class OptionBuilder {
 	}
 
 	private <T> Option<T> add(String name, T defaultValue, @Nullable T min, @Nullable T max) {
-		List<String> path = new ArrayList<>();
+		List<String> path = new ArrayList<>(currentPath);
 		path.add(name);
 		Option<T> option = new Option<>(List.copyOf(path), comment, translation, defaultValue, min, max);
 		options.add(option);

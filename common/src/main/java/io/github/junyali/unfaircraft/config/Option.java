@@ -40,7 +40,7 @@ public final class Option<T> implements Supplier<T> {
 	}
 
 	public String comment() {
-		return translation;
+		return comment;
 	}
 
 	public String translation() {
