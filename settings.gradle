@@ -36,3 +36,4 @@ plugins {
 rootProject.name = 'unfaircraft'
 include('common')
 include('neoforge')
+include('fabric')

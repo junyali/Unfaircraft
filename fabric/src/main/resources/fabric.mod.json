@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "${mod_id}",
+	"version": "${version}",
+	"name": "${mod_name}",
+	"description": "${description}",
+	"authors": [
+		"${mod_author}"
+	],
+	"contact": {
+		"sources": "https://github.com/junyali/Unfaircraft"
+	},
+	"license": "${license}",
+	"icon": "assets/${mod_id}/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.junyali.unfaircraft.UnfaircraftFabric"
+		],
+		"fabric-datagen": [
+			"io.github.junyali.unfaircraft.datagen.UnfaircraftDataGenerators"
+		]
+	},
+	"mixins": [
+		"${mod_id}.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=${fabric_loader_version}",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=${java_version}",
+		"fabric-api": "*",
+		"owo": ">=0.12.8 <0.13"
+	},
+	"accessWidener": "${mod_id}.accesswidener"
+}
