@@ -62,7 +62,7 @@
     "vehicle.MinecartMixin",
     "world.CaveWorldCarverMixin",
     "block.ChestBlockEntityMixin",
-    "world.FarmBlockMixin",
+    "block.FarmBlockMixin",
     "world.LootTableMixin",
     "world.OreFeatureMixin",
     "world.SaplingBlockMixin"
