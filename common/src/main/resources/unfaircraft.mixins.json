@@ -46,7 +46,7 @@
     "misc.MerchantOfferMixin",
     "misc.NearestAttackableTargetGoalMixin",
     "misc.NightmareEventMixin",
-    "misc.RangedAttackGoalMixin",
+    "entity.RangedAttackGoalMixin",
     "misc.ServerPlayerGameModeMixin",
     "misc.WeatherMixin",
     "player.BiomeHazardsMixin",
