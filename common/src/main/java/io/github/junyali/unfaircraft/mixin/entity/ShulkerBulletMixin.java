@@ -1,7 +1,6 @@
 package io.github.junyali.unfaircraft.mixin.entity;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
-import net.minecraft.world.entity.Entity;
+import io.github.junyali.unfaircraft.feature.mob.ShulkerBullets;
 import net.minecraft.world.entity.projectile.ShulkerBullet;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
@@ -23,22 +22,16 @@ public abstract class ShulkerBulletMixin {
 					target = "Lnet/minecraft/world/entity/projectile/ShulkerBullet;setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V"
 			)
 	)
-	private void unfaircraft$modifyBulletMovement(ShulkerBullet instance, Vec3 vec3) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.SHULKER.enabled)) {
-			instance.setDeltaMovement(vec3);
-		} else {
-			instance.setDeltaMovement(vec3.scale(UnfaircraftConfig.SHULKER.bulletMovementVector.get().floatValue()));
-		}
+	private void unfaircraft$modifyMovement(ShulkerBullet instance, Vec3 vec3) {
+		instance.setDeltaMovement(ShulkerBullets.modifyMovement(vec3));
 	}
 
 	@Inject(
 			method = "tick",
 			at = @At("HEAD")
 	)
-	private void unfaircraft$extendTracking(CallbackInfo ci) {
-		ShulkerBullet self = (ShulkerBullet) (Object) this;
-		Entity target = self.getOwner();
-		if (target != null && self.distanceTo(target) < UnfaircraftConfig.SHULKER.bulletDistanceTarget.get()) {
+	private void unfaircraft$tick(CallbackInfo ci) {
+		if (ShulkerBullets.shouldResetTracking((ShulkerBullet) (Object) this)) {
 			this.flightSteps = 0;
 		}
 	}
