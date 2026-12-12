@@ -1,29 +1,15 @@
-package io.github.junyali.unfaircraft.mixin.world;
+package io.github.junyali.unfaircraft.feature.world;
 
 import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BedBlock;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(BedBlock.class)
-public class BedBlockMixin {
-	@Inject(
-			method = "useWithoutItem",
-			at = @At("HEAD"),
-			cancellable = true
-	)
-	private void onBedUse(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit, CallbackInfoReturnable<InteractionResult> cir) {
+public final class BedExplosion {
+	public static boolean onUse(Level level, BlockPos pos, Player player) {
 		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.SAPLING.enabled)) {
-			return;
+			return false;
 		}
 
 		if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
@@ -35,8 +21,10 @@ public class BedBlockMixin {
 				}
 
 				serverPlayer.hurt(level.damageSources().badRespawnPointExplosion(pos.getCenter()), Float.MAX_VALUE);
-				cir.setReturnValue(InteractionResult.SUCCESS);
+				return true;
 			}
 		}
+
+		return false;
 	}
 }

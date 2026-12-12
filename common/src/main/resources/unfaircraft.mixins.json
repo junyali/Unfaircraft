@@ -58,7 +58,7 @@
     "player.TotemMixin",
     "player.UnstableGroundMixin",
     "vehicle.MinecartMixin",
-    "world.BedBlockMixin",
+    "block.BedBlockMixin",
     "world.CaveWorldCarverMixin",
     "world.ChestBlockEntityMixin",
     "world.FarmBlockMixin",
