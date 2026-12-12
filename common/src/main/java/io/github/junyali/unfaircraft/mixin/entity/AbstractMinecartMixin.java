@@ -23,7 +23,7 @@ public abstract class AbstractMinecartMixin extends Entity {
 			at = @At("STORE"),
 			ordinal = 0
 	)
-	private Vec3 modifyMinecartVelocity(Vec3 velocity) {
+	private Vec3 unfaircraft$modifyMinecartVelocity(Vec3 velocity) {
 		return MinecartTrouble.modifyVelocity(velocity);
 	}
 
@@ -31,7 +31,7 @@ public abstract class AbstractMinecartMixin extends Entity {
 			method = "tick",
 			at = @At("TAIL")
 	)
-	private void onMinecartTick(CallbackInfo ci) {
+	private void unfaircraft$tick(CallbackInfo ci) {
 		MinecartTrouble.tick((AbstractMinecart) (Object) this);
 	}
 }
