@@ -1,6 +1,6 @@
 package io.github.junyali.unfaircraft.mixin.block;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.feature.world.DoorJam;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -14,22 +14,14 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(DoorBlock.class)
-public abstract class DoorMixin {
+public abstract class DoorBlockMixin {
 	@Inject(
 			method = "useWithoutItem",
 			at = @At("HEAD"),
 			cancellable = true
 	)
 	private void unfaircraft$useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.DOOR.enabled)) {
-			return;
-		}
-
-		if (level.isClientSide()) {
-			return;
-		}
-
-		if (level.getRandom().nextFloat() < UnfaircraftConfig.DOOR.jamChance.get().floatValue()) {
+		if (DoorJam.onUse(level)) {
 			cir.setReturnValue(InteractionResult.CONSUME);
 		}
 	}

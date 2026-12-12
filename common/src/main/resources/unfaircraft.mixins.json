@@ -7,7 +7,7 @@
     "block.BedBlockMixin",
     "block.BlockMixin",
     "block.CaveInMixin",
-    "block.DoorMixin",
+    "block.DoorBlockMixin",
     "block.FortuneMixin",
     "block.GlassMixin",
     "block.MimicOreMixin",
