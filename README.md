@@ -3,6 +3,7 @@
 <h1 align="center">
     <a href="https://github.com/junyali/unfaircraft/actions/workflows/build.yml"><img alt="GitHub Actions Workflow Status" src="https://img.shields.io/github/actions/workflow/status/junyali/unfaircraft/build.yml?branch=main"></a>
     <a href="https://github.com/junyali/unfaircraft/releases/"><img alt="NeoForge 1.21.1" src="https://img.shields.io/badge/NeoForge-1.21.1-blue?logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAxlBMVEUAAAB0dICJjZMYGyFSNCBYVVZlZGZyXFV6UER6fIaCVkSCeHSCg42FfHiFh4+KgXyPhoKiqaulbl6nrrKpkoqrVDWrdWWueWmvtreyuruzWjK3v7+5fGm9gWS+ycm/dWC/hWjBh3jDzs3FZjHJ09PKbjTK1dPPs7/P2trY5OPafDDalWTioXLs498SFBklKTJlUkx0dH+KjZOMcGefpKijTTapr7K8xsa+YDPGorjG0NDU397Wcy7lizbl8fDm2NL9+/v///97b+YiAAAALnRSTlMAgIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAhlBwPgAAAAFiS0dEQYnebE4AAAKLSURBVHja7ZvbUlNBEEWD4o0oSlAUVFS8ogJBOScq8fL/X+XDXvOwp6amToLEoarXG53uzpqp6jkXKqNR0AjXVk4m8GXlhEAINCPAUGwZ2wPYuiBpGvE5N34N4PyCpI0IgRBoReBQPBVvxAfngfFOHIj7xkERmvNXJsCyejETP5ypQZBU/2xWxJuHQAi0JsDg7Qpy9uGeuCVcgBSCpIxFJvBElAV8zVkl3b8KF/Dd8ZRZjRAIgdYEuETtG0zTmOF6KOj+2CBIik/juDiN5fsB34ipr+u3INgZBEnxjZgWz6MQCIEQKJ8Dfh2+DYz1e0HwkUGQFApS/ZBzoHhYZcv7Lgh+MwiSkm3SAkdxCIRAowIb4oXYE28NgqRQUBZYYgx9sXPx0yBY3JZuyEEUAiHQpkC61L02agKemeqXFsjW7BQFnFQfAiFwBQWeizROn8Un4QIfBUFSKEj1tFtAIFv5H8E9twv4mkmhINuJEAiBRgXuiOoY0u+moKvPH5BCQap/KXjiRIAvHp2K6kFEvxMxr0AKBaneX6ghwBeHQAi0JsBz245IY3Qkrovi/SdBUihIH/I6l3/HVAX4kNvp7Hg5FsU7cIKk+JE1p11vhEAItC0wEbx32eNWc13UxpAUClI97RYQ8I3o5kvSFZceAiFwFQV84njwWzeyp0HxzwT8zOFif2xkdwD+kioEQiAElhbgMjrx/1HyXTcMgp45KV6HFxDId0L4w7o/kHtmXyMEQqA1AZ5KN0VfHkfxSjwzCHpm1sabZwIerap3FYasOQRCoG2Bu6LaZ1KhWujNywJnor8UvHkIhEAzAmuCKxWTsnkpeHO+OP3k7HTlZL+2C4EQ+O8CaysnfmzeCn8BujwDqaYp4wAAAAAASUVORK5CYII="></a>
+    <a href="https://github.com/junyali/unfaircraft/releases/"><img alt="Fabric 1.21.1" src="https://img.shields.io/badge/Fabric-1.21.1-DBD0B4?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij48cGF0aCBmaWxsPSIjMzgzNDJhIiBkPSJNOSAxaDF2MWgxdjFoMXYxaDF2MWgxdjFoMXYyaC0xdjFoLTJ2MWgtMXYxaC0xdjFIOXYySDh2MUg2di0xSDV2LTFINHYtMUgzdi0xSDJWOWgxVjhoMVY3aDFWNmgxVjVoMVY0aDFWMmgxeiIvPjxwYXRoIGZpbGw9IiNkYmQwYjQiIGQ9Ik00IDlWOGgxVjdoMVY2aDFsMS0xVjRoMVYyaDF2MWgxdjFoMXYxaDF2MWwtMSAxLTIgMy0zIDMtMy0zeiIvPjxwYXRoIGZpbGw9IiNiY2IyOWMiIGQ9Ik05IDNoMXYxaDF2MWgxdjFoMXYxaC0xTDkgNHpNMTAgMTBoMVY5aDFWN2gtMXYxaC0xekg4djJoMXYtMWgxek04IDEySDd2MWgxeiIvPjxwYXRoIGZpbGw9IiNjNmJjYTUiIGQ9Ik03IDVoMXYyaDN2MUg5VjZIN3pNNiA4aDF2MmgyVjlINnoiLz48cGF0aCBmaWxsPSIjYWVhNjk0IiBkPSJNMyA5djFsMyAzaDF2LTFINnYtMUg1di0xSDRWOXoiLz48cGF0aCBmaWxsPSIjOWE5MjdlIiBkPSJNMyAxMHYxaDJ2MmgydjFINnYtMkg0di0yeiIvPjxwYXRoIGZpbGw9IiM4MDdhNmQiIGQ9Ik0xMyA3aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjMzgzNDJhIiBkPSJNOSA0djFoMnYyaDFWNmgtMlY0eiIvPjwvc3ZnPgo="></a>
     <a href="https://github.com/junyali/unfaircraft/blob/main/LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/junyali/unfaircraft"></a>
     <br>
     <a href="https://www.curseforge.com/minecraft/mc-mods/unfaircraft"><img alt="curseforge" height="28" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@2/assets/compact/available/curseforge_vector.svg"></a>
@@ -62,6 +63,12 @@ For those who need MORE FRUSTRATION to fuel the ANGER!!! Every tick is now a lot
 
 **NeoForge**: This mod was built on NeoForge version 21.1.228 for 1.21.1
 
+**Fabric**: This mod was built on Fabric Loader version 0.19.2 for 1.21.1
+
+**Fabric API**: The Fabric version uses Fabric API (tested on version 0.116.11+1.21.1) and is a required dependency
+
+**owo-lib**: The Fabric version uses owo-lib version 0.12.15.4+1.21 and is a required dependency to provide the config library for Unfaircraft
+
 ### Running
 
 1. Download the latest release [here](https://github.com/junyali/unfaircraft/releases) or from your favourite mod distribution platform (CurseForge and Modrinth).
@@ -69,7 +76,11 @@ For those who need MORE FRUSTRATION to fuel the ANGER!!! Every tick is now a lot
 3. Boot up Minecraft
 4. Immediately regret your decisions
 
-You may configure how the mod modifies vanilla behaviour in `unfaircraft.toml` under the `config` directory (or alternatively use a mod like [Configured](www.curseforge.com/minecraft/mc-mods/configured)).
+You may configure how the mod modifies vanilla behaviour under the `config` directory:
+- **NeoForge**: `unfaircraft.toml` (or alternatively use a mod like [Configured](www.curseforge.com/minecraft/mc-mods/configured))
+- **Fabric**: `unfaircraft.json5` (or alternatively use a mod like [Mod Menu](https://modrinth.com/mod/modmenu))
+
+There you can:
 - Disable specific tortures (but where's the fun in that?)
 - Adjust event probabilities
 - Enable Nightmare Mode
