@@ -18,7 +18,7 @@
     "entity.EndCrystalMixin",
     "entity.EnderDragonEntityMixin",
     "entity.EndermanMixin",
-    "entity.FurnaceEntityMixin",
+    "block.AbstractFurnaceBlockEntityMixin",
     "entity.IronGolemMixin",
     "entity.MobMixin",
     "entity.MobRegenMixin",
