@@ -51,7 +51,7 @@ public abstract class FoodRotMixin {
 			Item item = stack.getItem();
 
 			if (item == Items.ROTTEN_FLESH) continue;
-			if (stack.has(DataComponents.FOOD)) continue;
+			if (!stack.has(DataComponents.FOOD)) continue;
 
 			CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
 			int rot = tag.getInt(unfaircraft$rot_tag) + 20;
