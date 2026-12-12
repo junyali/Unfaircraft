@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(AbstractSkeleton.class)
-public class AbstractSkeletonMixin {
+public abstract class AbstractSkeletonMixin {
 	@ModifyVariable(
 			method = "performRangedAttack",
 			at = @At("STORE"),
