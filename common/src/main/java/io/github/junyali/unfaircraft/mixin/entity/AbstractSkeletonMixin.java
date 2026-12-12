@@ -1,24 +1,20 @@
 package io.github.junyali.unfaircraft.mixin.entity;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.feature.mob.SkeletonBuff;
 import net.minecraft.world.entity.monster.AbstractSkeleton;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(AbstractSkeleton.class)
-public class SkeletonMixin {
+public class AbstractSkeletonMixin {
 	@ModifyVariable(
 			method = "performRangedAttack",
 			at = @At("STORE"),
 			ordinal = 0
 	)
 	private double improveAccuracyX(double inaccuracy) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.SKELETON.enabled)) {
-			return inaccuracy;
-		}
-
-		return inaccuracy / UnfaircraftConfig.SKELETON.accuracyMultiplier.get().floatValue();
+		return SkeletonBuff.modifyInaccuracy(inaccuracy);
 	}
 
 	@ModifyVariable(
@@ -27,11 +23,7 @@ public class SkeletonMixin {
 			ordinal = 1
 	)
 	private double improveAccuracyZ(double inaccuracy) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.SKELETON.enabled)) {
-			return inaccuracy;
-		}
-
-		return inaccuracy / UnfaircraftConfig.SKELETON.accuracyMultiplier.get().floatValue();
+		return SkeletonBuff.modifyInaccuracy(inaccuracy);
 	}
 
 	@ModifyVariable(
@@ -40,10 +32,6 @@ public class SkeletonMixin {
 			ordinal = 2
 	)
 	private double improveAccuracyY(double inaccuracy) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.SKELETON.enabled)) {
-			return inaccuracy;
-		}
-
-		return inaccuracy / UnfaircraftConfig.SKELETON.accuracyMultiplier.get().floatValue();
+			return SkeletonBuff.modifyInaccuracy(inaccuracy);
 	}
 }

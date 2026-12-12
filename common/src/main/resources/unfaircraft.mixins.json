@@ -26,7 +26,7 @@
     "entity.MobRegenMixin",
     "entity.NeutralMobMixin",
     "entity.ShulkerBulletMixin",
-    "entity.SkeletonMixin",
+    "entity.AbstractSkeletonMixin",
     "entity.VillagerEntityMixin",
     "entity.VillagerMixin",
     "entity.WanderingTraderMixin",
