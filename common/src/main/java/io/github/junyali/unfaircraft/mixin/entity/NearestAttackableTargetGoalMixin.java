@@ -1,13 +1,13 @@
-package io.github.junyali.unfaircraft.mixin.misc;
+package io.github.junyali.unfaircraft.mixin.entity;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.feature.mob.MobDetection;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Mixin(NearestAttackableTargetGoal.class)
-public class NearestAttackableTargetGoalMixin {
+public abstract class NearestAttackableTargetGoalMixin {
 	@ModifyArg(
 			method = "<init>*",
 			at = @At(
@@ -16,11 +16,7 @@ public class NearestAttackableTargetGoalMixin {
 			),
 			index = 2
 	)
-	private static int increaseDetectionRange(int originalRange) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.MOB_DETECTION.enabled)) {
-			return originalRange;
-		}
-
-		return (int) (originalRange * UnfaircraftConfig.MOB_DETECTION.rangeMultiplier.get().floatValue());
+	private static int unfaircraft$modifyRange(int originalRange) {
+		return MobDetection.modifyRange(originalRange);
 	}
 }

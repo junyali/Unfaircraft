@@ -44,7 +44,7 @@
     "misc.AnvilMenuMixin",
     "misc.BlockItemMixin",
     "misc.MerchantOfferMixin",
-    "misc.NearestAttackableTargetGoalMixin",
+    "entity.NearestAttackableTargetGoalMixin",
     "misc.NightmareEventMixin",
     "entity.RangedAttackGoalMixin",
     "misc.ServerPlayerGameModeMixin",
