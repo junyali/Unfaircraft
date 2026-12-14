@@ -1,26 +1,16 @@
-package io.github.junyali.unfaircraft.mixin.player;
+package io.github.junyali.unfaircraft.feature.mining;
 
 import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(Player.class)
-public abstract class UnstableGroundMixin {
-	@Inject(
-			method = "tick",
-			at = @At("TAIL")
-	)
-	private void unfaircraft$unstableGround(CallbackInfo ci) {
+public final class UnstableGround {
+	public static void tick(Player self) {
 		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.PLAYER.enabled)) {
 			return;
 		}
 
-		Player self = (Player) (Object) this;
 		if (self.level().isClientSide()) {
 			return;
 		}

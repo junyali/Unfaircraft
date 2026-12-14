@@ -1,52 +1,37 @@
-package io.github.junyali.unfaircraft.mixin.player;
+package io.github.junyali.unfaircraft.feature.mining;
 
 import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(Player.class)
-public abstract class MiningMoraleMixin {
-	@Unique
-	private int unfaircraft$fatigueTimer = 0;
-
-	@Inject(
-			method = "tick",
-			at = @At("TAIL")
-	)
-	private void unfaircraft$miningFatigueWave(CallbackInfo ci) {
+public final class MiningMorale {
+	public static int tick(Player self, int fatigueTimer) {
 		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.PLAYER.enabled)) {
-			return;
+			return fatigueTimer;
 		}
 
-		Player self = (Player) (Object) this;
-
 		if (self.level().isClientSide()) {
-			return;
+			return fatigueTimer;
 		}
 
 		if (self.getY() >= 32) {
-			return;
+			return fatigueTimer;
 		}
 
 		if (!self.level().dimensionType().natural()) {
-			return;
+			return fatigueTimer;
 		}
 
-		unfaircraft$fatigueTimer--;
-		if (unfaircraft$fatigueTimer > 0) {
-			return;
+		fatigueTimer--;
+		if (fatigueTimer > 0) {
+			return fatigueTimer;
 		}
 
-		unfaircraft$fatigueTimer = 600 + self.getRandom().nextInt(1800);
+		fatigueTimer = 600 + self.getRandom().nextInt(1800);
 		if (self.hasEffect(MobEffects.DIG_SLOWDOWN)) {
-			return;
+			return fatigueTimer;
 		}
 
 		if (self.getRandom().nextFloat() < UnfaircraftConfig.PLAYER.lowMiningMoraleChance.get().floatValue()) {
@@ -59,5 +44,7 @@ public abstract class MiningMoraleMixin {
 			);
 			self.playSound(SoundEvents.PLAYER_HURT_DROWN);
 		}
+
+		return fatigueTimer;
 	}
 }

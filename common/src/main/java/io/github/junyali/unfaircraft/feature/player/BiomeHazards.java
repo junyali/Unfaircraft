@@ -1,4 +1,4 @@
-package io.github.junyali.unfaircraft.mixin.player;
+package io.github.junyali.unfaircraft.feature.player;
 
 import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
 import net.minecraft.core.Holder;
@@ -7,33 +7,20 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(Player.class)
-public abstract class BiomeHazardsMixin {
-	@Unique
-	private static final int unfaircraft$biome_check_interval = 100;
+public final class BiomeHazards {
+	private static final int CHECK_INTERVAL = 100;
 
-	@Inject(
-			method = "tick",
-			at = @At("TAIL")
-	)
-	private void unfaircraft$biomeHazards(CallbackInfo ci) {
+	public static void tick(Player self) {
 		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.PLAYER.enabled) || !UnfaircraftConfig.PLAYER.enableBiomeHazards.get()) {
 			return;
 		}
-
-		Player self = (Player) (Object) this;
 
 		if (self.level().isClientSide()) {
 			return;
 		}
 
-		if (self.level().getGameTime() % unfaircraft$biome_check_interval != 0) {
+		if (self.level().getGameTime() % CHECK_INTERVAL != 0) {
 			return;
 		}
 
