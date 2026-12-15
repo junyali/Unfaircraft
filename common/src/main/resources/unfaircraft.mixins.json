@@ -29,7 +29,7 @@
     "entity.VillagerMixin",
     "entity.WanderingTraderMixin",
     "entity.ZombieMixin",
-    "food.FoodDataMixin",
+    "misc.FoodDataMixin",
     "item.ItemMixin",
     "item.BlockItemMixin",
     "item.BowItemMixin",
