@@ -1,8 +1,7 @@
 package io.github.junyali.unfaircraft.mixin.item;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.feature.item.ToolWear;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TieredItem;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
@@ -15,21 +14,7 @@ public class ItemStackMixin {
 			argsOnly = true,
 			ordinal = 0
 	)
-	private int modifyDurabilityDamage(int amount) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.ITEM_DURABILITY.enabled)) {
-			return amount;
-		}
-
-		ItemStack stack = (ItemStack) (Object) this;
-
-		if (stack.getItem() instanceof TieredItem) {
-			if (Math.random() < UnfaircraftConfig.ITEM_DURABILITY.lossChance.get().floatValue()) {
-				// more maths owo
-				int durabilityLoss = UnfaircraftConfig.ITEM_DURABILITY.damageMin.get() + (int) (Math.random() * (UnfaircraftConfig.ITEM_DURABILITY.damageMax.get() - UnfaircraftConfig.ITEM_DURABILITY.damageMin.get() + 1));
-
-				return amount + durabilityLoss;
-			}
-		}
-		return amount;
+	private int unfaircraft$modifyDurabilityDamage(int amount) {
+		return ToolWear.modifyDamage((ItemStack) (Object) this, amount);
 	}
 }
