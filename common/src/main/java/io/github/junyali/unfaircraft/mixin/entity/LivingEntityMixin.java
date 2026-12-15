@@ -137,6 +137,7 @@ public abstract class LivingEntityMixin {
 	private void unfaircraft$eatReturn(Level level, ItemStack stack, FoodProperties foodProperties, CallbackInfoReturnable<ItemStack> cir) {
 		LivingEntity self = (LivingEntity) (Object) this;
 		CookedFoodDebuff.onEat(level, self, stack);
+		unfaircraft$hungerBeforeEat = OvereatNausea.onEat(level, self, stack, foodProperties, unfaircraft$hungerBeforeEat);
 	}
 
 	@ModifyVariable(
