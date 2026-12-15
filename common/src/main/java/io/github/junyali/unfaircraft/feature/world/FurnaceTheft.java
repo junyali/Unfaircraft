@@ -1,7 +1,6 @@
 package io.github.junyali.unfaircraft.feature.world;
 
 import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
-import io.github.junyali.unfaircraft.mixin.block.AbstractFurnaceBlockEntityMixin;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
