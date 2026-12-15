@@ -1,6 +1,6 @@
-package io.github.junyali.unfaircraft.mixin.misc;
+package io.github.junyali.unfaircraft.mixin.item;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.feature.mining.PlaceFail;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -10,18 +10,14 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(BlockItem.class)
-public class BlockItemMixin {
+public abstract class BlockItemMixin {
 	@Inject(
 			method = "place",
 			at = @At("HEAD"),
 			cancellable = true
 	)
-	private void fakeLagPlacement(BlockPlaceContext context, CallbackInfoReturnable<InteractionResult> cir) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.BLOCK_INTERACTION.enabled)) {
-			return;
-		}
-
-		if (context.getLevel().random.nextFloat() < UnfaircraftConfig.BLOCK_INTERACTION.placeFailChance.get().floatValue()) {
+	private void unfaircraft$place(BlockPlaceContext context, CallbackInfoReturnable<InteractionResult> cir) {
+		if (PlaceFail.onPlace(context)) {
 			cir.setReturnValue(InteractionResult.FAIL);
 		}
 	}
