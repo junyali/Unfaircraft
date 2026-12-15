@@ -1,28 +1,16 @@
-package io.github.junyali.unfaircraft.mixin.misc;
+package io.github.junyali.unfaircraft.feature.world;
 
 import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.storage.ServerLevelData;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.function.BooleanSupplier;
-
-@Mixin(ServerLevel.class)
-public abstract class WeatherMixin {
-	@Inject(
-			method = "tick",
-			at = @At("TAIL")
-	)
-	private void unfaircraft$weatherEscalation(BooleanSupplier hasTimeLeft, CallbackInfo ci) {
+public final class Weather {
+	public static void tick(ServerLevel self) {
 		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.WEATHER.enabled)) {
 			return;
 		}
 
-		ServerLevel self = (ServerLevel) (Object) this;
 		if (self.isClientSide()) {
 			return;
 		}

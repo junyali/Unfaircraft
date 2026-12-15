@@ -29,22 +29,21 @@
     "entity.VillagerMixin",
     "entity.WanderingTraderMixin",
     "entity.ZombieMixin",
-    "misc.FoodDataMixin",
-    "item.ItemMixin",
     "item.BlockItemMixin",
     "item.BowItemMixin",
     "item.BucketItemMixin",
+    "item.ItemMixin",
     "item.ItemStackMixin",
     "item.PotionItemMixin",
     "item.ShieldItemMixin",
     "misc.AnvilMenuMixin",
+    "misc.FoodDataMixin",
     "misc.MerchantOfferMixin",
-    "misc.NightmareEventMixin",
     "misc.ServerPlayerGameModeMixin",
-    "misc.WeatherMixin",
     "world.CaveWorldCarverMixin",
     "world.LootTableMixin",
-    "world.OreFeatureMixin"
+    "world.OreFeatureMixin",
+    "world.ServerLevelMixin"
   ],
   "injectors": {
     "defaultRequire": 1
