@@ -1,16 +1,10 @@
 package io.github.junyali.unfaircraft.mixin.misc;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
-import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import io.github.junyali.unfaircraft.feature.world.AnvilBreak;
+import io.github.junyali.unfaircraft.feature.world.AnvilCost;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.AnvilBlock;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -24,46 +18,15 @@ public abstract class AnvilMenuMixin {
 			at = @At("STORE"),
 			ordinal = 0
 	)
-	private int modifyRepairCost(int originalCost) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.ANVIL.enabled)) {
-			return originalCost;
-		}
-
-		if (originalCost > 0 && Math.random() < UnfaircraftConfig.ANVIL.costIncreaseChance.get().floatValue()) {
-			int multiplier = (int) (UnfaircraftConfig.ANVIL.costMultiplierMin.get().floatValue() + (float) (Math.random() * (UnfaircraftConfig.ANVIL.costMultiplierMax.get().floatValue() - UnfaircraftConfig.ANVIL.costMultiplierMin.get().floatValue() + 1)));
-			return originalCost * multiplier;
-		}
-
-		return originalCost;
+	private int unfaircraft$modifyRepairCost(int originalCost) {
+		return AnvilCost.modifyCost(originalCost);
 	}
 
 	@Inject(
 			method = "onTake",
 			at = @At("HEAD")
 	)
-	private void onAnvilUse(Player player, ItemStack stack, CallbackInfo ci) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.ANVIL.enabled)) {
-			return;
-		}
-
-		if (Math.random() < UnfaircraftConfig.ANVIL.instantBreakChance.get().floatValue()) {
-			if (player.level() instanceof ServerLevel serverLevel) {
-				BlockPos playerPos = player.blockPosition();
-				for (int x = -2; x <= 2; x++) {
-					for (int y = -1; y <= 1; y++) {
-						for (int z = -2; z <= 2; z++) {
-							BlockPos checkPos = playerPos.offset(x, y, z);
-							BlockState state = serverLevel.getBlockState(checkPos);
-
-							if (state.getBlock() instanceof AnvilBlock) {
-								serverLevel.setBlockAndUpdate(checkPos, Blocks.AIR.defaultBlockState());
-								serverLevel.playSound(null, checkPos, SoundEvents.ANVIL_DESTROY, SoundSource.BLOCKS, 1.0f, serverLevel.random.nextFloat() * 0.1f + 0.9f);
-							return;
-							}
-						}
-					}
-				}
-			}
-		}
+	private void unfaircraft$onTake(Player player, ItemStack stack, CallbackInfo ci) {
+		AnvilBreak.onTake(player);
 	}
 }
