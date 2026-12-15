@@ -1,27 +1,18 @@
-package io.github.junyali.unfaircraft.mixin.food;
+package io.github.junyali.unfaircraft.feature.food;
 
 import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.jetbrains.annotations.Nullable;
 
-@Mixin(Item.class)
-public class FoodItemMixin {
-	@Inject(
-			method = "finishUsingItem",
-			at = @At("HEAD"),
-			cancellable = true
-	)
-	private void onEatFood(ItemStack stack, Level level, LivingEntity entity, CallbackInfoReturnable<ItemStack> cir) {
+public final class EatFail {
+	@Nullable
+	public static ItemStack onFinishUsing(ItemStack stack, Level level, LivingEntity entity) {
 		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.FOOD.enabled)) {
-			return;
+			return null;
 		}
 
 		if (stack.has(DataComponents.FOOD) && entity instanceof Player player) {
@@ -29,9 +20,11 @@ public class FoodItemMixin {
 				if (!level.isClientSide) {
 					ItemStack result = stack.copy();
 					result.shrink(1);
-					cir.setReturnValue(result);
+					return result;
 				}
 			}
 		}
+
+		return null;
 	}
 }
