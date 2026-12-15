@@ -13,7 +13,7 @@ public abstract class AbstractSkeletonMixin {
 			at = @At("STORE"),
 			ordinal = 0
 	)
-	private double unfaircraft$improveAccuracyX(double inaccuracy) {
+	private double unfaircraft$improveInaccuracyX(double inaccuracy) {
 		return SkeletonBuff.modifyInaccuracy(inaccuracy);
 	}
 
@@ -22,7 +22,7 @@ public abstract class AbstractSkeletonMixin {
 			at = @At("STORE"),
 			ordinal = 1
 	)
-	private double unfaircraft$improveAccuracyZ(double inaccuracy) {
+	private double unfaircraft$improveInaccuracyZ(double inaccuracy) {
 		return SkeletonBuff.modifyInaccuracy(inaccuracy);
 	}
 
@@ -31,7 +31,7 @@ public abstract class AbstractSkeletonMixin {
 			at = @At("STORE"),
 			ordinal = 2
 	)
-	private double unfaircraft$improveAccuracyY(double inaccuracy) {
-			return SkeletonBuff.modifyInaccuracy(inaccuracy);
+	private double unfaircraft$improveInaccuracyY(double inaccuracy) {
+		return SkeletonBuff.modifyInaccuracy(inaccuracy);
 	}
 }

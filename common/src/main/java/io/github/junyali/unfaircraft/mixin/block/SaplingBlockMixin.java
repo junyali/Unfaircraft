@@ -18,7 +18,7 @@ public abstract class SaplingBlockMixin {
 			at = @At("HEAD"),
 			cancellable = true
 	)
-	private void killSapling(BlockState blockState, ServerLevel level, BlockPos blockPos, RandomSource random, CallbackInfo ci) {
+	private void unfaircraft$randomTick(BlockState blockState, ServerLevel level, BlockPos blockPos, RandomSource random, CallbackInfo ci) {
 		if (SaplingDeath.onRandomTick(level, blockPos, random)) {
 			ci.cancel();
 		}

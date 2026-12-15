@@ -27,7 +27,6 @@ public final class OreSwap {
 		if (block == Blocks.REDSTONE_ORE) return Blocks.COAL_ORE;
 		if (block == Blocks.DEEPSLATE_REDSTONE_ORE) return Blocks.DEEPSLATE_COAL_ORE;
 
-
 		if (block == Blocks.LAPIS_ORE) return Blocks.COAL_ORE;
 		if (block == Blocks.DEEPSLATE_LAPIS_ORE) return Blocks.DEEPSLATE_COAL_ORE;
 

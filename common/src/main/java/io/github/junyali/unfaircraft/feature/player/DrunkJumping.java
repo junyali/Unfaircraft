@@ -12,7 +12,6 @@ public final class DrunkJumping {
 		}
 
 		if (entity instanceof Player) {
-
 			Vec3 motion = entity.getDeltaMovement();
 			float jumpModification = 1.0f;
 

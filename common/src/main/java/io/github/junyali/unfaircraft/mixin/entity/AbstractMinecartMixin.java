@@ -16,7 +16,7 @@ public abstract class AbstractMinecartMixin {
 			at = @At("STORE"),
 			ordinal = 0
 	)
-	private Vec3 unfaircraft$modifyMinecartVelocity(Vec3 velocity) {
+	private Vec3 unfaircraft$modifyVelocity(Vec3 velocity) {
 		return MinecartTrouble.modifyVelocity(velocity);
 	}
 

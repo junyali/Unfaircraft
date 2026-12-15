@@ -14,7 +14,7 @@ public abstract class IronGolemMixin {
 			method = "createAttributes",
 			at = @At("RETURN")
 	)
-	private static void unfaircraft$buffGolemAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
+	private static void unfaircraft$createAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
 		IronGolemBuff.addAttributes(cir.getReturnValue());
 	}
 }

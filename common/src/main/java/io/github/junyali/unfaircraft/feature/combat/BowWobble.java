@@ -2,6 +2,7 @@ package io.github.junyali.unfaircraft.feature.combat;
 
 import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -22,7 +23,7 @@ public final class BowWobble {
 				MinecraftServer server = ((ServerLevel) level).getServer();
 				for (int delay = 1; delay <= 5; delay++) {
 					final int tickDelay = delay;
-					server.tell(new net.minecraft.server.TickTask(tickDelay, () -> level.getEntitiesOfClass(AbstractArrow.class, player.getBoundingBox().inflate(10.0f))
+					server.tell(new TickTask(tickDelay, () -> level.getEntitiesOfClass(AbstractArrow.class, player.getBoundingBox().inflate(10.0f))
 							.stream()
 							.filter(arrow -> arrow.getOwner() == player)
 							.filter(arrow -> arrow.tickCount < 10)
