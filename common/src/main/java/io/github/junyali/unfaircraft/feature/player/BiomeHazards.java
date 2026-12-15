@@ -1,12 +1,13 @@
 package io.github.junyali.unfaircraft.feature.player;
 
 import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.tag.UnfaircraftTags;
 import net.minecraft.core.Holder;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.Biomes;
 
 public final class BiomeHazards {
 	private static final int CHECK_INTERVAL = 100;
@@ -26,15 +27,15 @@ public final class BiomeHazards {
 
 		Holder<Biome> biomeHolder = self.level().getBiome(self.blockPosition());
 
-		if (biomeHolder.is(Biomes.DESERT) || biomeHolder.is(Biomes.BADLANDS)) {
+		if (biomeHolder.is(UnfaircraftTags.IS_DESERT)) {
 			self.addEffect(new MobEffectInstance(MobEffects.HUNGER, 120, 1, false, true));
 		}
 
-		if (biomeHolder.is(Biomes.SNOWY_PLAINS) || biomeHolder.is(Biomes.SNOWY_BEACH) || biomeHolder.is(Biomes.SNOWY_SLOPES) || biomeHolder.is(Biomes.SNOWY_TAIGA)) {
+		if (biomeHolder.is(UnfaircraftTags.IS_SNOWY)) {
 			self.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 1, false, true));
 		}
 
-		if (biomeHolder.is(Biomes.JUNGLE) || biomeHolder.is(Biomes.BAMBOO_JUNGLE) || biomeHolder.is(Biomes.SPARSE_JUNGLE)) {
+		if (biomeHolder.is(BiomeTags.IS_JUNGLE)) {
 			self.addEffect(new MobEffectInstance(MobEffects.POISON, 10, 0, false, true));
 		}
 	}
