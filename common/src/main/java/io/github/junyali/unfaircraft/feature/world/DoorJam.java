@@ -3,7 +3,7 @@ package io.github.junyali.unfaircraft.feature.world;
 import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
 import net.minecraft.world.level.Level;
 
-public class DoorJam {
+public final class DoorJam {
 	public static boolean onUse(Level level) {
 		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.DOOR.enabled)) {
 			return false;

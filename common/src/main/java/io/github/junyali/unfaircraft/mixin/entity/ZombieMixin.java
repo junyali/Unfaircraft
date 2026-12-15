@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Zombie.class)
-public class ZombieMixin {
+public abstract class ZombieMixin {
 	@Inject(
 			method = "setBaby",
 			at = @At("TAIL")
