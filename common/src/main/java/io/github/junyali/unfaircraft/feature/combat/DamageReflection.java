@@ -1,26 +1,15 @@
-package io.github.junyali.unfaircraft.mixin.combat;
+package io.github.junyali.unfaircraft.feature.combat;
 
 import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(LivingEntity.class)
-public abstract class DamageReflectionMixin {
-	@Inject(
-			method = "actuallyHurt",
-			at = @At("HEAD")
-	)
-	private void reflectDamageToAttacker(DamageSource damageSource, float damageAmount, CallbackInfo ci) {
+public final class DamageReflection {
+	public static void onHurt(LivingEntity entity, DamageSource damageSource, float damageAmount) {
 		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.DAMAGE_REFLECTION.enabled)) {
 			return;
 		}
-
-		LivingEntity entity = (LivingEntity) (Object) this;
 
 		if (damageSource.getEntity() instanceof Player player) {
 			if (entity.level().random.nextFloat() < UnfaircraftConfig.DAMAGE_REFLECTION.chance.get().floatValue()) {

@@ -1,4 +1,4 @@
-package io.github.junyali.unfaircraft.mixin.player;
+package io.github.junyali.unfaircraft.feature.player;
 
 import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
 import net.minecraft.core.BlockPos;
@@ -6,23 +6,12 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(LivingEntity.class)
-public abstract class SetFireMixin {
-	@Inject(
-			method = "tick",
-			at = @At("TAIL")
-	)
-	private void setFire(CallbackInfo info) {
+public final class SetFire {
+	public static void ignite(LivingEntity entity) {
 		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.SET_FIRE.enabled)) {
 			return;
 		}
-
-		LivingEntity entity = (LivingEntity) (Object) this;
 
 		if (!(entity instanceof Player player)) {
 			return;
@@ -46,16 +35,10 @@ public abstract class SetFireMixin {
 		}
 	}
 
-	@Inject(
-			method = "tick",
-			at = @At("TAIL")
-	)
-	private void onPlayerTickTail(CallbackInfo info) {
+	public static void prolong(LivingEntity entity) {
 		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.SET_FIRE.enabled)) {
 			return;
 		}
-
-		LivingEntity entity = (LivingEntity) (Object) this;
 
 		if (!(entity instanceof Player player)) {
 			return;

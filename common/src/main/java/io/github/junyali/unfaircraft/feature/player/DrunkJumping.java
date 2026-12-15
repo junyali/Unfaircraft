@@ -1,25 +1,15 @@
-package io.github.junyali.unfaircraft.mixin.player;
+package io.github.junyali.unfaircraft.feature.player;
 
 import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.*;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(LivingEntity.class)
-public abstract class DrunkJumpingMixin {
-	@Inject(
-			method = "jumpFromGround",
-			at = @At("TAIL")
-	)
-	private void modifyJumpPower(CallbackInfo ci) {
+public final class DrunkJumping {
+	public static void onJump(LivingEntity entity) {
 		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.DRUNK_JUMPING.enabled)) {
 			return;
 		}
-
-		LivingEntity entity = (LivingEntity) (Object) this;
 
 		if (entity instanceof Player) {
 

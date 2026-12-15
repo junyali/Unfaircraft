@@ -1,4 +1,4 @@
-package io.github.junyali.unfaircraft.mixin.player;
+package io.github.junyali.unfaircraft.feature.food;
 
 import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
 import net.minecraft.core.component.DataComponents;
@@ -10,27 +10,14 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(LivingEntity.class)
-public abstract class FoodRotMixin {
-	@Unique
-	private static final String unfaircraft$rot_tag = "unfaircraft_rot";
+public final class FoodRot {
+	private static final String ROT_TAG = "unfaircraft_rot";
 
-	@Inject(
-			method = "tick",
-			at = @At("TAIL")
-	)
-	private void rotInventory(CallbackInfo ci) {
+	public static void tick(LivingEntity entity) {
 		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.FOOD.enabled)) {
 			return;
 		}
-
-		LivingEntity entity = (LivingEntity) (Object) this;
 
 		if (!(entity instanceof Player player)) {
 			return;
@@ -54,13 +41,13 @@ public abstract class FoodRotMixin {
 			if (!stack.has(DataComponents.FOOD)) continue;
 
 			CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-			int rot = tag.getInt(unfaircraft$rot_tag) + 20;
+			int rot = tag.getInt(ROT_TAG) + 20;
 			// 24000 ticks is a full mc day fyi
 			// if only fridges existed in minecraft.. :loll:
 			if (rot >= 24000) {
 				inventory.setItem(i, new ItemStack(Items.ROTTEN_FLESH, stack.getCount()));
 			} else {
-				tag.putInt(unfaircraft$rot_tag, rot);
+				tag.putInt(ROT_TAG, rot);
 				stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
 			}
 		}
