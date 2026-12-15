@@ -27,7 +27,7 @@ public final class BiomeHazards {
 
 		Holder<Biome> biomeHolder = self.level().getBiome(self.blockPosition());
 
-		if (biomeHolder.is(UnfaircraftTags.IS_DESERT)) {
+		if (biomeHolder.is(UnfaircraftTags.IS_DESERT) || biomeHolder.is(BiomeTags.IS_BADLANDS)) {
 			self.addEffect(new MobEffectInstance(MobEffects.HUNGER, 120, 1, false, true));
 		}
 
