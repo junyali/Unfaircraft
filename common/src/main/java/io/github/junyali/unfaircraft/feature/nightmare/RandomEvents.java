@@ -226,7 +226,7 @@ public final class RandomEvents {
 				}
 			}
 
-			level.addFreshEntity(spider);
+			level.addFreshEntityWithPassengers(spider);
 		}
 	}
 
