@@ -14,6 +14,9 @@ public final class BedExplosion {
 	private static final Option<Double> FIRE_CHANCE = FEATURE.chance("fire_chance", 0.5, "Chance (0-1) for the explosion to set the player on fire");
 	private static final Option<Integer> FIRE_DURATION = FEATURE.range("fire_duration", 200, 0, 6000, "How long the player burns, in ticks");
 
+	// NaN kill fix - use 1.0E9f rather than MAX_VALUE
+	private static final float LETHAL_DAMAGE = 1.0E9f;
+
 	public static boolean onUse(Level level, BlockPos pos, Player player) {
 		if (!FEATURE.enabled()) {
 			return false;
@@ -27,11 +30,18 @@ public final class BedExplosion {
 					serverPlayer.setRemainingFireTicks(FIRE_DURATION.get());
 				}
 
-				serverPlayer.hurt(level.damageSources().badRespawnPointExplosion(pos.getCenter()), Float.MAX_VALUE);
+				serverPlayer.hurt(level.damageSources().badRespawnPointExplosion(pos.getCenter()), LETHAL_DAMAGE);
 				return true;
 			}
 		}
 
 		return false;
+	}
+
+	public static void repairHealth(Player player) {
+		if (Float.isNaN(player.getHealth())) {
+			player.setAbsorptionAmount(0.0f);
+			player.setHealth(player.getMaxHealth());
+		}
 	}
 }

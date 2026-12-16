@@ -8,6 +8,8 @@ import io.github.junyali.unfaircraft.feature.mining.MiningMorale;
 import io.github.junyali.unfaircraft.feature.mining.UnstableGround;
 import io.github.junyali.unfaircraft.feature.player.BiomeHazards;
 import io.github.junyali.unfaircraft.feature.player.LadderSlip;
+import io.github.junyali.unfaircraft.feature.world.BedExplosion;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -66,5 +68,13 @@ public abstract class PlayerMixin {
 		BiomeHazards.tick(self);
 		unfaircraft$fatigueTimer = MiningMorale.tick(self, unfaircraft$fatigueTimer);
 		UnstableGround.tick(self);
+	}
+
+	@Inject(
+			method = "readAdditionalSaveData",
+			at = @At("TAIL")
+	)
+	private void unfaircraft$readAdditionalSaveData(CompoundTag compound, CallbackInfo ci) {
+		BedExplosion.repairHealth((Player) (Object) this);
 	}
 }
