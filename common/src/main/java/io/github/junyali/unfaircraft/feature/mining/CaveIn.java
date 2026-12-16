@@ -28,9 +28,8 @@ public final class CaveIn {
 							BlockState state = level.getBlockState(target);
 							if (state.isAir() || !state.getFluidState().isEmpty()) continue;
 							if (state.getDestroySpeed(level, target) < 0) continue;
-							level.removeBlock(target, false);
-							FallingBlockEntity fallingBlockEntity = FallingBlockEntity.fall(level, target, state);
-							level.addFreshEntity(fallingBlockEntity);
+							if (state.hasBlockEntity()) continue;
+							FallingBlockEntity.fall(level, target, state);
 						}
 					}
 				}
