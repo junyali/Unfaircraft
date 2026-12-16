@@ -36,7 +36,7 @@ public final class UnstableGround {
 				return;
 			}
 
-			if (state.getFluidState().isEmpty()) {
+			if (!state.getFluidState().isEmpty()) {
 				return;
 			}
 
