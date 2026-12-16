@@ -27,7 +27,7 @@ public final class FortuneReversal {
 		}
 
 		Registry<Enchantment> enchantmentRegistry = level.registryAccess().registryOrThrow(Registries.ENCHANTMENT);
-		Holder<Enchantment> fortune = enchantmentRegistry.getHolderOrThrow(Enchantments.SILK_TOUCH);
+		Holder<Enchantment> fortune = enchantmentRegistry.getHolderOrThrow(Enchantments.FORTUNE);
 
 		ItemEnchantments enchantments = tool.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
 		if (enchantments.getLevel(fortune) == 0) {
