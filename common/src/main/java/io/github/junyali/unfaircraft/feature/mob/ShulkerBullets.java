@@ -5,22 +5,26 @@ import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.ShulkerBullet;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 public final class ShulkerBullets {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("mob", "shulker_bullets", "Shulker bullets are faster and track for longer");
-	private static final Option<Double> SPEED_MULTIPLIER = FEATURE.range("speed_multiplier", 2.2, 0.1, 10.0, "Multiplier applied to bullet speed every tick");
-	private static final Option<Integer> TRACKING_RANGE = FEATURE.range("tracking_range", 128, 0, 256, "Distance in blocks within which bullets keep tracking");
+	private static final Option<Double> SPEED_MULTIPLIER = FEATURE.range("speed_multiplier", 2.2, 0.1, 10.0, "Multiplier for the speed a bullet sets off at");
+	private static final Option<Integer> TRACKING_RANGE = FEATURE.range("tracking_range", 128, 0, 256, "Distance in blocks to the target within which bullets keep tracking");
 
-	public static Vec3 modifyMovement(Vec3 vec3) {
+	public static double speedMultiplier() {
 		if (!FEATURE.enabled()) {
-			return vec3;
+			return 1.0;
 		}
 
-		return vec3.scale(SPEED_MULTIPLIER.get().floatValue());
+		return SPEED_MULTIPLIER.get();
 	}
 
-	public static boolean shouldResetTracking(ShulkerBullet self) {
-		Entity target = self.getOwner();
+	public static boolean shouldResetTracking(ShulkerBullet self, @Nullable Entity target) {
+		if (!FEATURE.enabled()) {
+			return false;
+		}
+
 		return target != null && self.distanceTo(target) < TRACKING_RANGE.get();
 	}
 }
