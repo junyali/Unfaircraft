@@ -1,13 +1,15 @@
 package io.github.junyali.unfaircraft.feature.mob;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Zombie;
 
 public final class BabyZombie {
+	public static final UnfairFeature FEATURE = UnfairFeature.of("mob", "baby_zombie", "Baby zombies are faster and hit harder");
+
 	public static void onSetBaby(Zombie zombie, boolean baby) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.ZOMBIE.enabled)) {
+		if (!FEATURE.enabled()) {
 			return;
 		}
 

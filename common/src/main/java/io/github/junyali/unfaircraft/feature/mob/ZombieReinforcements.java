@@ -1,6 +1,7 @@
 package io.github.junyali.unfaircraft.feature.mob;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.config.Option;
+import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
@@ -9,8 +10,13 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 
 public final class ZombieReinforcements {
+	public static final UnfairFeature FEATURE = UnfairFeature.of("mob", "zombie_reinforcements", "Zombies may call reinforcements when hit");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.05, "Chance (0-1) for a zombie to summon more zombies when a player hits it");
+	private static final Option<Integer> MIN = FEATURE.range("min", 1, 0, 16, "Fewest zombies to summon");
+	private static final Option<Integer> MAX = FEATURE.range("max", 3, 0, 16, "Most zombies to summon");
+
 	public static void onHurt(Zombie zombie, DamageSource source) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.ZOMBIE.enabled)) {
+		if (!FEATURE.enabled()) {
 			return;
 		}
 
@@ -22,16 +28,16 @@ public final class ZombieReinforcements {
 			return;
 		}
 
-		if (zombie.level().random.nextFloat() < UnfaircraftConfig.ZOMBIE.summonChance.get()) {
+		if (zombie.level().random.nextFloat() < CHANCE.get()) {
 			summonZombies(zombie);
 		}
 	}
 
 	private static void summonZombies(Zombie zombie) {
 		ServerLevel level = (ServerLevel) zombie.level();
-		int minZombies = UnfaircraftConfig.ZOMBIE.summonMin.get();
-		int maxZombies = UnfaircraftConfig.ZOMBIE.summonMax.get();
-		int zombiesToSummon = minZombies + level.random.nextInt(maxZombies - minZombies + 1);
+		int minZombies = MIN.get();
+		int maxZombies = MAX.get();
+		int zombiesToSummon = minZombies + level.random.nextInt(Math.max(maxZombies - minZombies, 0) + 1);
 		int summonRadius = 5;
 
 		BlockPos zombiePos = zombie.blockPosition();

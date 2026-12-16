@@ -1,6 +1,6 @@
 package io.github.junyali.unfaircraft.feature.mob;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -16,13 +16,15 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 
 public final class PassiveRetaliation {
+	public static final UnfairFeature FEATURE = UnfairFeature.of("mob", "passive_retaliation", "Animals fight back when hit");
+
 	public static void addAttributes(AttributeSupplier.Builder builder) {
 		builder.add(Attributes.ATTACK_DAMAGE, 1.0f);
 	}
 
 	public static void onHurt(LivingEntity self, DamageSource source) {
 		if (self instanceof Animal animal) {
-			if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.MOB.passiveRetaliationEnabled)) {
+			if (!FEATURE.enabled()) {
 				return;
 			}
 
@@ -44,7 +46,7 @@ public final class PassiveRetaliation {
 	}
 
 	public static void initialiseAttributes(Mob mob) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.MOB.passiveRetaliationEnabled)) {
+		if (!FEATURE.enabled()) {
 			return;
 		}
 
@@ -62,7 +64,7 @@ public final class PassiveRetaliation {
 	}
 
 	public static void registerGoals(Mob mob) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.MOB.passiveRetaliationEnabled)) {
+		if (!FEATURE.enabled()) {
 			return;
 		}
 

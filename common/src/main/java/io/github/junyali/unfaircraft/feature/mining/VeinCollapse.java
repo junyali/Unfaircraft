@@ -1,6 +1,7 @@
 package io.github.junyali.unfaircraft.feature.mining;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.config.Option;
+import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import io.github.junyali.unfaircraft.tag.UnfaircraftTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,8 +19,11 @@ import java.util.Queue;
 import java.util.Set;
 
 public final class VeinCollapse {
+	public static final UnfairFeature FEATURE = UnfairFeature.of("mining", "vein_collapse", "Ore veins may collapse when mined");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.05, "Chance (0-1) for mining an ore to destroy the rest of its vein");
+
 	public static void onBlockDestroyed(ServerLevel level, ServerPlayer player, BlockPos blockPos, BlockState state) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.BLOCK.enabled)) {
+		if (!FEATURE.enabled()) {
 			return;
 		}
 
@@ -27,7 +31,7 @@ public final class VeinCollapse {
 			return;
 		}
 
-		if (level.getRandom().nextFloat() < UnfaircraftConfig.BLOCK.veinCollapseChance.get().floatValue()) {
+		if (level.getRandom().nextFloat() < CHANCE.get().floatValue()) {
 			Queue<BlockPos> queue = new LinkedList<>();
 			Set<BlockPos> visited = new HashSet<>();
 

@@ -1,6 +1,7 @@
 package io.github.junyali.unfaircraft.feature.item;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.config.Option;
+import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -16,6 +17,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 public final class PotionBackfire {
+	public static final UnfairFeature FEATURE = UnfairFeature.of("item", "potion_backfire", "Potions may give the opposite effect");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.1, "Chance (0-1) for a drunk potion to backfire");
+
 	private static Map<MobEffect, Holder<MobEffect>> POSITIVE_TO_NEGATIVE_EFFECTS;
 
 	private static Map<MobEffect, Holder<MobEffect>> getEffectMap() {
@@ -39,7 +43,7 @@ public final class PotionBackfire {
 	}
 
 	public static void onDrink(Level level, LivingEntity entity, PotionContents potionContents) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.POTION.enabled)) {
+		if (!FEATURE.enabled()) {
 			return;
 		}
 
@@ -47,7 +51,7 @@ public final class PotionBackfire {
 			return;
 		}
 
-		if (level.random.nextFloat() < UnfaircraftConfig.POTION.backfireChance.get()) {
+		if (level.random.nextFloat() < CHANCE.get()) {
 			if (potionContents == null) {
 				return;
 			}

@@ -11,7 +11,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 @Mod(Unfaircraft.MOD_ID)
 public class UnfaircraftNeoForge {
 	public UnfaircraftNeoForge(IEventBus modEventBus, ModContainer modContainer) {
-		modContainer.registerConfig(ModConfig.Type.COMMON, NeoForgeConfig.SPEC, "unfaircraft.toml");
+		modContainer.registerConfig(ModConfig.Type.SERVER, NeoForgeConfig.SPEC);
 		modEventBus.addListener(this::registerNetworking);
 	}
 

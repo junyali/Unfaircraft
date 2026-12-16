@@ -1,6 +1,7 @@
 package io.github.junyali.unfaircraft.feature.world;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.config.Option;
+import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -9,8 +10,12 @@ import net.minecraft.world.level.block.AbstractFurnaceBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class FurnaceExplosion {
+	public static final UnfairFeature FEATURE = UnfairFeature.of("world", "furnace_explosion", "Furnaces left running may explode");
+	private static final Option<Integer> THRESHOLD = FEATURE.range("threshold", 1200, 0, 72000, "Ticks a furnace can stay lit before it may explode");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.01, "Chance (0-1) per tick for an overheated furnace to explode");
+
 	public static int tick(Level level, BlockPos pos, BlockState state, int continuousCookTime) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.FURNACE.enabled)) {
+		if (!FEATURE.enabled()) {
 			return continuousCookTime;
 		}
 
@@ -24,9 +29,9 @@ public final class FurnaceExplosion {
 
 		continuousCookTime++;
 
-		int threshold = UnfaircraftConfig.FURNACE.explosionThreshold.get();
+		int threshold = THRESHOLD.get();
 		if (continuousCookTime >= threshold) {
-			if (level.getRandom().nextFloat() < UnfaircraftConfig.FURNACE.explosionChance.get().floatValue()) {
+			if (level.getRandom().nextFloat() < CHANCE.get().floatValue()) {
 				continuousCookTime = 0;
 				level.explode(
 						null,

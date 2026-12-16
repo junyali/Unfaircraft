@@ -1,6 +1,6 @@
 package io.github.junyali.unfaircraft.feature.player;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import io.github.junyali.unfaircraft.tag.UnfaircraftTags;
 import net.minecraft.core.Holder;
 import net.minecraft.tags.BiomeTags;
@@ -10,10 +10,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.biome.Biome;
 
 public final class BiomeHazards {
+	public static final UnfairFeature FEATURE = UnfairFeature.of("player", "biome_hazards", "Deserts and badlands cause hunger, snowy biomes slowness and jungles poison");
+
 	private static final int CHECK_INTERVAL = 100;
 
 	public static void tick(Player self) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.PLAYER.enabled) || !UnfaircraftConfig.PLAYER.enableBiomeHazards.get()) {
+		if (!FEATURE.enabled()) {
 			return;
 		}
 

@@ -8,7 +8,6 @@ import java.util.function.Supplier;
 public final class Option<T> implements Supplier<T> {
 	private final List<String> path;
 	private final String comment;
-	private final String translation;
 	private final T defaultValue;
 	@Nullable
 	private final T min;
@@ -16,10 +15,9 @@ public final class Option<T> implements Supplier<T> {
 	private final T max;
 	private Supplier<T> source;
 
-	Option(List<String> path, String comment, String translation, T defaultValue, @Nullable T min, @Nullable T max) {
+	public Option(List<String> path, String comment, T defaultValue, @Nullable T min, @Nullable T max) {
 		this.path = path;
 		this.comment = comment;
-		this.translation = translation;
 		this.defaultValue = defaultValue;
 		this.min = min;
 		this.max = max;
@@ -39,12 +37,12 @@ public final class Option<T> implements Supplier<T> {
 		return path;
 	}
 
-	public String comment() {
-		return comment;
+	public String name() {
+		return path.getLast();
 	}
 
-	public String translation() {
-		return translation;
+	public String comment() {
+		return comment;
 	}
 
 	public T defaultValue() {

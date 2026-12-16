@@ -1,11 +1,15 @@
 package io.github.junyali.unfaircraft.feature.combat;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.config.Option;
+import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import net.minecraft.world.entity.player.Player;
 
 public final class CritFail {
+	public static final UnfairFeature FEATURE = UnfairFeature.of("combat", "crit_fail", "Critical hits may fail");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.25, "Chance (0-1) for a critical hit to do nothing");
+
 	public static boolean onAttack(Player player) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.PLAYER.enabled)) {
+		if (!FEATURE.enabled()) {
 			return false;
 		}
 
@@ -17,7 +21,7 @@ public final class CritFail {
 				!player.isPassenger();
 
 		if (isCritical) {
-			return player.level().random.nextFloat() < UnfaircraftConfig.PLAYER.critFailChance.get().floatValue();
+			return player.level().random.nextFloat() < CHANCE.get().floatValue();
 		}
 
 		return false;

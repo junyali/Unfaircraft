@@ -1,6 +1,6 @@
 package io.github.junyali.unfaircraft.feature.mob;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -12,12 +12,14 @@ import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 
 public final class VillagerRetaliation {
+	public static final UnfairFeature FEATURE = UnfairFeature.of("mob", "villager_retaliation", "Villagers fight back and hold grudges");
+
 	public static void addAttributes(AttributeSupplier.Builder builder) {
 		builder.add(Attributes.ATTACK_DAMAGE, 2.0f);
 	}
 
 	public static void onHurt(LivingEntity self, DamageSource source) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.MERCHANT_OFFER.villageRetaliation)) {
+		if (!FEATURE.enabled()) {
 			return;
 		}
 
@@ -31,7 +33,7 @@ public final class VillagerRetaliation {
 	}
 
 	public static boolean tick(Villager villager, boolean goalsRegistered) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.MERCHANT_OFFER.villageRetaliation)) {
+		if (!FEATURE.enabled()) {
 			return goalsRegistered;
 		}
 

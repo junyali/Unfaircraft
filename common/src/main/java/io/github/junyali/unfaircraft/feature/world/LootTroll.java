@@ -1,6 +1,7 @@
 package io.github.junyali.unfaircraft.feature.world;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.config.Option;
+import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
@@ -12,6 +13,9 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Optional;
 
 public final class LootTroll {
+	public static final UnfairFeature FEATURE = UnfairFeature.of("world", "loot_troll", "Structure chests may hold junk instead of loot");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.05, "Chance (0-1) for structure loot to be replaced with junk");
+
 	private static boolean isStructureLootTable(ResourceLocation lootTableId) {
 		String path = lootTableId.getPath();
 		return path.contains("chests") ||
@@ -50,7 +54,7 @@ public final class LootTroll {
 
 	@Nullable
 	public static ObjectArrayList<ItemStack> modifyLoot(Optional<ResourceLocation> randomSequence, LootContext context, ObjectArrayList<ItemStack> originalLoot) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.LOOT_TABLE.enabled)) {
+		if (!FEATURE.enabled()) {
 			return null;
 		}
 
@@ -61,7 +65,7 @@ public final class LootTroll {
 		ResourceLocation lootTableId = randomSequence.get();
 
 		if (isStructureLootTable(lootTableId)) {
-			if (!originalLoot.isEmpty() && context.getRandom().nextFloat() < UnfaircraftConfig.LOOT_TABLE.trollChance.get().floatValue()) {
+			if (!originalLoot.isEmpty() && context.getRandom().nextFloat() < CHANCE.get().floatValue()) {
 				return new ObjectArrayList<>(createTrollLoot(context.getRandom()));
 			}
 		}

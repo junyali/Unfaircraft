@@ -1,6 +1,7 @@
 package io.github.junyali.unfaircraft.feature.food;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.config.Option;
+import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -11,8 +12,11 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
 public final class CookedFoodDebuff {
+	public static final UnfairFeature FEATURE = UnfairFeature.of("food", "cooked_food_debuff", "Cooked food may make players ill");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.15, "Chance (0-1) for cooked food to give poison or hunger");
+
 	public static void onEat(Level level, LivingEntity entity, ItemStack stack) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.FOOD.enabled)) {
+		if (!FEATURE.enabled()) {
 			return;
 		}
 
@@ -28,7 +32,7 @@ public final class CookedFoodDebuff {
 			return;
 		}
 
-		if (entity.level().random.nextFloat() < UnfaircraftConfig.FOOD.debuffChance.get().floatValue()) {
+		if (entity.level().random.nextFloat() < CHANCE.get().floatValue()) {
 			boolean givePoison = entity.level().random.nextBoolean();
 			if (givePoison) {
 				entity.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0));

@@ -1,6 +1,6 @@
 package io.github.junyali.unfaircraft.feature.food;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -10,8 +10,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 public final class OvereatNausea {
+	public static final UnfairFeature FEATURE = UnfairFeature.of("food", "overeat_nausea", "Overeating causes nausea");
+
 	public static int hungerBeforeEat(Level level, LivingEntity entity, int hungerBeforeEat) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.FOOD.enabled)) {
+		if (!FEATURE.enabled()) {
 			return hungerBeforeEat;
 		}
 
@@ -27,7 +29,7 @@ public final class OvereatNausea {
 	}
 
 	public static int onEat(Level level, LivingEntity entity, ItemStack stack, FoodProperties foodProperties, int hungerBeforeEat) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.FOOD.enabled)) {
+		if (!FEATURE.enabled()) {
 			return hungerBeforeEat;
 		}
 

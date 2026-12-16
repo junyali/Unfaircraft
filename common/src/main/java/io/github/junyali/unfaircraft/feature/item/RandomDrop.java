@@ -1,6 +1,7 @@
 package io.github.junyali.unfaircraft.feature.item;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.config.Option;
+import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -10,13 +11,16 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 public final class RandomDrop {
+	public static final UnfairFeature FEATURE = UnfairFeature.of("item", "random_drop", "Players may fumble what they carry");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.0000005, "Chance (0-1) per tick for a player to drop an item");
+
 	private static void dropItemAndPlaySound(Player player, ItemStack stack) {
 		player.drop(stack, true);
 		player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.2f, ((player.level().random.nextFloat() - player.level().random.nextFloat()) * 0.7f + 1.0f) * 2.0f);
 	}
 
 	public static void tick(LivingEntity entity) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.PLAYER.enabled)) {
+		if (!FEATURE.enabled()) {
 			return;
 		}
 
@@ -24,7 +28,7 @@ public final class RandomDrop {
 			return;
 		}
 
-		if (!player.level().isClientSide() && player.level().random.nextFloat() < UnfaircraftConfig.PLAYER.randomDropChance.get().floatValue()) {
+		if (!player.level().isClientSide() && player.level().random.nextFloat() < CHANCE.get().floatValue()) {
 			ItemStack mainHandItem = player.getItemInHand(InteractionHand.MAIN_HAND);
 			if (!mainHandItem.isEmpty()) {
 				dropItemAndPlaySound(player, mainHandItem);

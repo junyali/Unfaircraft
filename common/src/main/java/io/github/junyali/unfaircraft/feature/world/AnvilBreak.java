@@ -1,6 +1,7 @@
 package io.github.junyali.unfaircraft.feature.world;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.config.Option;
+import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -11,12 +12,15 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class AnvilBreak {
+	public static final UnfairFeature FEATURE = UnfairFeature.of("world", "anvil_break", "Anvils may break in one use");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.1, "Chance (0-1) for an anvil to break when its result is taken");
+
 	public static void onTake(Player player) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.ANVIL.enabled)) {
+		if (!FEATURE.enabled()) {
 			return;
 		}
 
-		if (Math.random() < UnfaircraftConfig.ANVIL.instantBreakChance.get().floatValue()) {
+		if (Math.random() < CHANCE.get().floatValue()) {
 			if (player.level() instanceof ServerLevel serverLevel) {
 				BlockPos playerPos = player.blockPosition();
 				for (int x = -2; x <= 2; x++) {

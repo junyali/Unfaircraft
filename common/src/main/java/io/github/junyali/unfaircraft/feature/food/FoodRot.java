@@ -1,6 +1,6 @@
 package io.github.junyali.unfaircraft.feature.food;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.LivingEntity;
@@ -12,10 +12,12 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 
 public final class FoodRot {
+	public static final UnfairFeature FEATURE = UnfairFeature.of("food", "food_rot", "Food in the inventory rots after a Minecraft day");
+
 	private static final String ROT_TAG = "unfaircraft_rot";
 
 	public static void tick(LivingEntity entity) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.FOOD.enabled)) {
+		if (!FEATURE.enabled()) {
 			return;
 		}
 

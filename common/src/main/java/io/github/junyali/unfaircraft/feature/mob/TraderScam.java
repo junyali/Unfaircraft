@@ -1,6 +1,7 @@
 package io.github.junyali.unfaircraft.feature.mob;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.config.Option;
+import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
@@ -16,6 +17,9 @@ import java.util.Map;
 import java.util.Optional;
 
 public final class TraderScam {
+	public static final UnfairFeature FEATURE = UnfairFeature.of("mob", "trader_scam", "Wandering traders may sell junk under fancy names");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.25, "Chance (0-1) per trade to be replaced with a scam");
+
 	private static final Map<Item, String> SCAM_ITEMS = Map.of(
 			Items.GRAVEL, "Best Gravel",
 			Items.DIRT, "Premium Dirt",
@@ -27,7 +31,7 @@ public final class TraderScam {
 	);
 
 	public static void scamTrades(WanderingTrader self) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.MERCHANT_OFFER.wanderingTraderScamEnabled)) {
+		if (!FEATURE.enabled()) {
 			return;
 		}
 
@@ -41,7 +45,7 @@ public final class TraderScam {
 		MerchantOffers modifiedOffers = new MerchantOffers();
 
 		Item[] scamItems = SCAM_ITEMS.keySet().toArray(new Item[0]);
-		float scamChance = UnfaircraftConfig.MERCHANT_OFFER.wanderingTraderScamChance.get().floatValue();
+		float scamChance = CHANCE.get().floatValue();
 
 		for (MerchantOffer original : offers) {
 			if (random.nextFloat() < scamChance) {

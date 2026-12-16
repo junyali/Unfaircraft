@@ -1,13 +1,15 @@
 package io.github.junyali.unfaircraft.feature.player;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 public final class DrunkJumping {
+	public static final UnfairFeature FEATURE = UnfairFeature.disabledByDefault("player", "drunk_jumping", "Jump height is random");
+
 	public static void onJump(LivingEntity entity) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.DRUNK_JUMPING.enabled)) {
+		if (!FEATURE.enabled()) {
 			return;
 		}
 

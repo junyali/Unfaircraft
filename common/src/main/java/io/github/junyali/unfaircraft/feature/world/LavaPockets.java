@@ -1,6 +1,7 @@
 package io.github.junyali.unfaircraft.feature.world;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.config.Option;
+import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
@@ -10,6 +11,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 
 public final class LavaPockets {
+	public static final UnfairFeature FEATURE = UnfairFeature.of("world", "lava_pockets", "Extra lava pockets generate underground");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.8, "Chance (0-1) for extra lava pockets to generate in a chunk");
+
 	private static boolean hasAdjacentSolidBlock(ChunkAccess chunkAccess, BlockPos blockPos) {
 		BlockPos[] adjacentPositions = {
 				blockPos.above(),
@@ -56,7 +60,7 @@ public final class LavaPockets {
 	}
 
 	public static void onCarve(ChunkAccess chunkAccess, RandomSource random, ChunkPos chunkPos) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.CAVE_CARVER.enabled)) {
+		if (!FEATURE.enabled()) {
 			return;
 		}
 
@@ -64,7 +68,7 @@ public final class LavaPockets {
 		long chunkSeed = (long) chunkPos.x * 123456789L + (long) chunkPos.z * 987654321;
 		RandomSource chunkRandom = RandomSource.create(chunkSeed);
 
-		if (chunkRandom.nextFloat() < UnfaircraftConfig.CAVE_CARVER.extraLavaPocketChance.get().floatValue()) {
+		if (chunkRandom.nextFloat() < CHANCE.get().floatValue()) {
 			int pocketCount = 1;
 			if (random.nextFloat() < 0.3f) pocketCount = 2;
 			if (random.nextFloat() < 0.1f) pocketCount = 3;

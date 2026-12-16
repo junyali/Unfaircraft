@@ -77,7 +77,7 @@ For those who need MORE FRUSTRATION to fuel the ANGER!!! Every tick is now a lot
 4. Immediately regret your decisions
 
 You may configure how the mod modifies vanilla behaviour under the `config` directory:
-- **NeoForge**: `unfaircraft.toml` (or alternatively use a mod like [Configured](www.curseforge.com/minecraft/mc-mods/configured))
+- **NeoForge**: `unfaircraft.server.toml` (or alternatively use a mod like [Configured](www.curseforge.com/minecraft/mc-mods/configured))
 - **Fabric**: `unfaircraft.json5` (or alternatively use a mod like [Mod Menu](https://modrinth.com/mod/modmenu))
 
 There you can:

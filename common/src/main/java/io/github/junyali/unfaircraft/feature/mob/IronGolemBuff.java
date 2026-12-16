@@ -1,6 +1,6 @@
 package io.github.junyali.unfaircraft.feature.mob;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -20,12 +20,14 @@ import net.minecraft.world.item.component.Unbreakable;
 import net.minecraft.world.item.enchantment.Enchantments;
 
 public final class IronGolemBuff {
+	public static final UnfairFeature FEATURE = UnfairFeature.of("mob", "iron_golem_buff", "Iron golems are stronger and hunt players");
+
 	public static void addAttributes(AttributeSupplier.Builder builder) {
 		builder.add(Attributes.WATER_MOVEMENT_EFFICIENCY, 0.0);
 	}
 
 	public static void onSpawn(Mob mob, ServerLevel level) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.IRON_GOLEM.enabled)) {
+		if (!FEATURE.enabled()) {
 			return;
 		}
 
@@ -47,7 +49,7 @@ public final class IronGolemBuff {
 	}
 
 	public static void initialiseAttributes(Mob mob) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.IRON_GOLEM.enabled)) {
+		if (!FEATURE.enabled()) {
 			return;
 		}
 
@@ -93,7 +95,7 @@ public final class IronGolemBuff {
 	}
 
 	public static void registerGoals(Mob mob) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.IRON_GOLEM.enabled)) {
+		if (!FEATURE.enabled()) {
 			return;
 		}
 

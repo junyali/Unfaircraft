@@ -1,6 +1,7 @@
 package io.github.junyali.unfaircraft.feature.combat;
 
-import io.github.junyali.unfaircraft.config.UnfaircraftConfig;
+import io.github.junyali.unfaircraft.config.Option;
+import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
@@ -13,13 +14,17 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 public final class BowWobble {
+	public static final UnfairFeature FEATURE = UnfairFeature.of("combat", "bow_wobble", "Arrows may wobble off course");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.25, "Chance (0-1) for a fired arrow to wobble");
+	private static final Option<Double> DEVIATION = FEATURE.range("deviation", 0.8, 0.0, 10.0, "How far a wobble can shift the arrow's velocity, in blocks per tick");
+
 	public static void onRelease(Level level, LivingEntity entity) {
-		if (!UnfaircraftConfig.isEnabled(UnfaircraftConfig.BOW.enabled)) {
+		if (!FEATURE.enabled()) {
 			return;
 		}
 
 		if (!level.isClientSide && entity instanceof Player player) {
-			if (level.random.nextFloat() < UnfaircraftConfig.BOW.wonkyChance.get().floatValue()) {
+			if (level.random.nextFloat() < CHANCE.get().floatValue()) {
 				MinecraftServer server = ((ServerLevel) level).getServer();
 				for (int delay = 1; delay <= 5; delay++) {
 					final int tickDelay = delay;
@@ -30,9 +35,9 @@ public final class BowWobble {
 							.forEach(arrow -> {
 								Vec3 currentMotion = arrow.getDeltaMovement();
 								Vec3 wonkyMotion = new Vec3(
-										currentMotion.x + (level.random.nextDouble() - 0.5) * UnfaircraftConfig.BOW.projectileDeviation.get(),
-										currentMotion.y + (level.random.nextDouble() - 0.5) * UnfaircraftConfig.BOW.projectileDeviation.get(),
-										currentMotion.z + (level.random.nextDouble() - 0.5) * UnfaircraftConfig.BOW.projectileDeviation.get()
+										currentMotion.x + (level.random.nextDouble() - 0.5) * DEVIATION.get(),
+										currentMotion.y + (level.random.nextDouble() - 0.5) * DEVIATION.get(),
+										currentMotion.z + (level.random.nextDouble() - 0.5) * DEVIATION.get()
 								);
 								arrow.setDeltaMovement(wonkyMotion);
 								arrow.hasImpulse = true;
