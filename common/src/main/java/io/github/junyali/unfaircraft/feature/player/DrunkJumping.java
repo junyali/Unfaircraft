@@ -17,7 +17,7 @@ public final class DrunkJumping {
 			Vec3 motion = entity.getDeltaMovement();
 			float jumpModification = 1.0f;
 
-			int random = entity.level().random.nextInt(5);
+			int random = entity.level().random.nextInt(6);
 			switch (random) {
 				case 1 -> jumpModification = 0.3f;
 				case 2 -> jumpModification = 0.8f;
