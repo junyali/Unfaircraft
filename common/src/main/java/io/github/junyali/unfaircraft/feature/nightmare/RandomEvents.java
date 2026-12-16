@@ -243,5 +243,6 @@ public final class RandomEvents {
 	private static void launchPlayer(Player player) {
 		player.setDeltaMovement(player.getDeltaMovement().add(0, 5.0, 0));
 		player.hasImpulse = true;
+		player.hurtMarked = true;
 	}
 }
