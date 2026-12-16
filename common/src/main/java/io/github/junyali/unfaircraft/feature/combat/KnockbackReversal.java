@@ -36,6 +36,7 @@ public final class KnockbackReversal {
 				double modifiedStrength = strength * knockbackMultiplier * MULTIPLIER.get();
 
 				player.knockback(modifiedStrength, -x, -z);
+				player.hurtMarked = true;
 			}
 		}
 	}
