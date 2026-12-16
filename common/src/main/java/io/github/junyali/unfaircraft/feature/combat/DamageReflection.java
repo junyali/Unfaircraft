@@ -18,13 +18,13 @@ public final class DamageReflection {
 			return;
 		}
 
-		if (damageSource.getEntity() instanceof Player player) {
+		if (damageSource.getEntity() instanceof Player player && entity != player) {
 			if (entity.level().random.nextFloat() < CHANCE.get().floatValue()) {
 				float reflectionPercentage = PERCENTAGE_MIN.get().floatValue() +
 						entity.level().random.nextFloat() * (PERCENTAGE_MAX.get().floatValue() -
 								PERCENTAGE_MIN.get().floatValue());
 
-				float reflectedDamage = damageAmount * reflectionPercentage;
+				float reflectedDamage = damageAmount * reflectionPercentage / 100.0f;
 
 				if (IGNORE_THORNS.get()) {
 					player.hurt(damageSource, reflectedDamage);
