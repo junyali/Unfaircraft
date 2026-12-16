@@ -96,8 +96,16 @@ $ ./gradlew
 
 Then to launch the client configuration, run:
 
+**NeoForge**
+
 ```console
-$ ./gradlew runClient
+$ ./gradlew :neoforge:runClient
+```
+
+**Fabric**
+
+```console
+$ ./gradlew :fabric:runClient
 ```
 
 Be sure to sync all gradle projects and refresh dependencies if you encounter issues related to Gradle.
