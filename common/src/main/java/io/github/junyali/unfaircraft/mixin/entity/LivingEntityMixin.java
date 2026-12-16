@@ -194,8 +194,7 @@ public abstract class LivingEntityMixin {
 		LivingEntity self = (LivingEntity) (Object) this;
 		FoodRot.tick(self);
 		RandomDrop.tick(self);
-		SetFire.ignite(self);
-		SetFire.prolong(self);
+		SetFire.tick(self);
 	}
 
 	@Inject(
