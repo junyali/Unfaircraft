@@ -2,6 +2,7 @@ package io.github.junyali.unfaircraft.feature.combat;
 
 import io.github.junyali.unfaircraft.config.Option;
 import io.github.junyali.unfaircraft.feature.UnfairFeature;
+import io.github.junyali.unfaircraft.util.DelayedTasks;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
@@ -25,10 +26,9 @@ public final class BowWobble {
 
 		if (!level.isClientSide && entity instanceof Player player) {
 			if (level.random.nextFloat() < CHANCE.get().floatValue()) {
-				MinecraftServer server = ((ServerLevel) level).getServer();
 				for (int delay = 1; delay <= 5; delay++) {
 					final int tickDelay = delay;
-					server.tell(new TickTask(tickDelay, () -> level.getEntitiesOfClass(AbstractArrow.class, player.getBoundingBox().inflate(10.0f))
+					DelayedTasks.schedule((ServerLevel) level, tickDelay, () -> level.getEntitiesOfClass(AbstractArrow.class, player.getBoundingBox().inflate(10.0f))
 							.stream()
 							.filter(arrow -> arrow.getOwner() == player)
 							.filter(arrow -> arrow.tickCount < 10)
@@ -44,7 +44,7 @@ public final class BowWobble {
 								if (tickDelay == 1) {
 									level.playSound(null, arrow.getX(), arrow.getY(), arrow.getZ(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 0.5f, 0.7f);
 								}
-							})));
+							}));
 				}
 			}
 		}

@@ -2,6 +2,7 @@ package io.github.junyali.unfaircraft.feature.nightmare;
 
 import io.github.junyali.unfaircraft.config.Option;
 import io.github.junyali.unfaircraft.feature.UnfairFeature;
+import io.github.junyali.unfaircraft.util.DelayedTasks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
@@ -72,7 +73,7 @@ public final class RandomEvents {
 
 	private static void instantSmite(ServerLevel level, Player player) {
 		for (int i = 0; i < 3 + level.random.nextInt(5); i++) {
-			level.getServer().tell(new TickTask((20 * i) + level.random.nextInt(60), () -> {
+			DelayedTasks.schedule(level, (20 * i) + level.random.nextInt(60), () -> {
 				LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level);
 				if (lightning != null) {
 					BlockPos nearPlayer = player.blockPosition().offset(
@@ -83,7 +84,7 @@ public final class RandomEvents {
 					lightning.moveTo(nearPlayer.getX(), nearPlayer.getY(), nearPlayer.getZ());
 					level.addFreshEntity(lightning);
 				}
-			}));
+			});
 		}
 	}
 
