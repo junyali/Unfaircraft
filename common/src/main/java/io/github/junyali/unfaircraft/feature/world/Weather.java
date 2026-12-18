@@ -8,7 +8,7 @@ import net.minecraft.world.level.storage.ServerLevelData;
 
 public final class Weather {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("world", "weather", "Rain turns into thunderstorms that drag on");
-	private static final Option<Double> ESCALATE_THUNDER_CHANCE = FEATURE.chance("escalate_thunder_chance", 0.005, "Chance (0-1) for rain to turn into a thunderstorm when it starts");
+	private static final Option<Double> ESCALATE_THUNDER_CHANCE = FEATURE.chance("escalate_thunder_chance", 0.5, "Chance (0-1) for rain to turn into a thunderstorm when it starts");
 	private static final Option<Double> REMAIN_THUNDER_CHANCE = FEATURE.chance("remain_thunder_chance", 0.3, "Chance (0-1) for a thunderstorm that is about to end to be extended");
 
 	public static boolean tick(ServerLevel self, boolean wasRaining) {

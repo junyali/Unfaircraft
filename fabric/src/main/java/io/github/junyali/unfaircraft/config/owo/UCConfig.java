@@ -566,7 +566,7 @@ public class UCConfig {
 	public static class Weather {
 		public boolean enabled = true;
 
-		@RangeConstraint(min = 0.0, max = 1.0, decimalPlaces = 3)
+		@RangeConstraint(min = 0.0, max = 1.0)
 		public double escalateThunderChance = 0.005;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
