@@ -2,6 +2,7 @@ package io.github.junyali.unfaircraft.feature.world;
 
 import io.github.junyali.unfaircraft.config.Option;
 import io.github.junyali.unfaircraft.feature.UnfairFeature;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.phys.Vec3;
 
@@ -25,11 +26,16 @@ public final class MinecartTrouble {
 			return;
 		}
 
-		if (!minecart.level().isClientSide && Math.random() < STOP_CHANCE.get().floatValue()) {
+		if (minecart.level().isClientSide) {
+			return;
+		}
+
+		RandomSource random = minecart.level().random;
+		if (random.nextFloat() < STOP_CHANCE.get().floatValue()) {
 			minecart.setDeltaMovement(0, minecart.getDeltaMovement().y, 0);
 		}
 
-		if (!minecart.level().isClientSide && Math.random() < REVERSE_CHANCE.get().floatValue()) {
+		if (random.nextFloat() < REVERSE_CHANCE.get().floatValue()) {
 			Vec3 motion = minecart.getDeltaMovement();
 			minecart.setDeltaMovement(motion.multiply(-1.0, 1.0, -1.0));
 		}
