@@ -13,6 +13,10 @@ public final class PlaceFail {
 			return false;
 		}
 
+		if(context.getLevel().isClientSide) {
+			return false;
+		}
+
 		return context.getLevel().random.nextFloat() < CHANCE.get().floatValue();
 	}
 }

@@ -19,13 +19,15 @@ public final class EatFail {
 			return null;
 		}
 
+		if (level.isClientSide) {
+			return null;
+		}
+
 		if (stack.has(DataComponents.FOOD) && entity instanceof Player player) {
 			if (level.random.nextFloat() < CHANCE.get()) {
-				if (!level.isClientSide) {
-					ItemStack result = stack.copy();
-					result.shrink(1);
-					return result;
-				}
+				ItemStack result = stack.copy();
+				result.shrink(1);
+				return result;
 			}
 		}
 

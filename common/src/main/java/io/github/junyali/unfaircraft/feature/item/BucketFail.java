@@ -22,6 +22,10 @@ public final class BucketFail {
 			return null;
 		}
 
+		if (level.isClientSide) {
+			return null;
+		}
+
 		ItemStack stack = player.getItemInHand(hand);
 
 		if (stack.getItem() == Items.WATER_BUCKET) {
