@@ -33,7 +33,7 @@ public final class BucketFail {
 				if (!player.getAbilities().instabuild) {
 					player.setItemInHand(hand, new ItemStack(Items.BUCKET));
 				}
-				level.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.BUCKET_FILL,  SoundSource.BLOCKS, 1.0f, 1.0f);
+				level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1.0f, 1.0f);
 				return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
 			}
 		}
