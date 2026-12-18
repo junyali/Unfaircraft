@@ -567,7 +567,7 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double escalateThunderChance = 0.005;
+		public double escalateThunderChance = 0.5;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
 		public double remainThunderChance = 0.3;
