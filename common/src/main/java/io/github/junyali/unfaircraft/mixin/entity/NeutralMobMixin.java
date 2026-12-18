@@ -16,7 +16,7 @@ public interface NeutralMobMixin {
 			cancellable = true
 	)
 	private void unfaircraft$isAngryAt(LivingEntity target, CallbackInfoReturnable<Boolean> cir) {
-		if (AlwaysAngry.isAngryAt(target)) {
+		if (AlwaysAngry.isAngryAt((NeutralMob) this, target)) {
 			cir.setReturnValue(true);
 		}
 	}
