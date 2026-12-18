@@ -36,16 +36,19 @@
     "misc.AnvilMenuMixin",
     "misc.FoodDataMixin",
     "misc.MerchantOfferMixin",
-    "world.ServerPlayerGameModeMixin",
     "world.CaveWorldCarverMixin",
     "world.LootTableMixin",
     "world.OreFeatureMixin",
-    "world.ServerLevelMixin"
+    "world.ServerLevelMixin",
+    "world.ServerPlayerGameModeMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "overwrites": {
     "requireAnnotations": true
-  }
+  },
+  "client": [
+    "client.SplashManagerMixin"
+  ]
 }
