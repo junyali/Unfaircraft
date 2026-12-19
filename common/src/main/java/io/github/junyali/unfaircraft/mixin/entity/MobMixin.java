@@ -6,7 +6,6 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -33,17 +32,6 @@ public abstract class MobMixin {
 		IronGolemBuff.onSpawn(mob, serverLevel);
 		MobSwarm.onSpawn(mob, serverLevel, difficulty, spawnType);
 		EnderDragonBuff.onSpawn(mob);
-	}
-
-	@Inject(
-			method = "checkSpawnRules",
-			at = @At("RETURN"),
-			cancellable = true
-	)
-	private void unfaircraft$checkSpawnRules(LevelAccessor level, MobSpawnType reason, CallbackInfoReturnable<Boolean> cir) {
-		if (!cir.getReturnValue() && DaylightSpawns.forceSpawn((Mob) (Object) this)) {
-			cir.setReturnValue(true);
-		}
 	}
 
 	@Inject(
