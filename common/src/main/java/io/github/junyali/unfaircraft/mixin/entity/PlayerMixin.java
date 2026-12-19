@@ -5,7 +5,6 @@ import io.github.junyali.unfaircraft.feature.combat.CritFail;
 import io.github.junyali.unfaircraft.feature.combat.SelfHit;
 import io.github.junyali.unfaircraft.feature.food.OvereatNausea;
 import io.github.junyali.unfaircraft.feature.food.SaturationDecay;
-import io.github.junyali.unfaircraft.feature.item.PickupVanish;
 import io.github.junyali.unfaircraft.feature.mining.MiningMorale;
 import io.github.junyali.unfaircraft.feature.mining.UnstableGround;
 import io.github.junyali.unfaircraft.feature.player.BiomeHazards;
@@ -68,17 +67,6 @@ public abstract class PlayerMixin {
 	)
 	private FoodProperties unfaircraft$modifyFoodProperties(FoodProperties foodProperties, Level level, ItemStack food) {
 		return SaturationDecay.modify((Player) (Object) this, food, foodProperties, unfaircraft$eatCounts);
-	}
-
-	@Inject(
-			method = "addItem",
-			at = @At("HEAD"),
-			cancellable = true
-	)
-	private void unfaircraft$addItem(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
-		if (PickupVanish.onAddItem((Player) (Object) this)) {
-			cir.setReturnValue(false);
-		}
 	}
 
 	@Inject(
