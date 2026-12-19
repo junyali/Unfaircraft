@@ -7,7 +7,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
@@ -21,10 +20,6 @@ import net.minecraft.world.item.enchantment.Enchantments;
 
 public final class IronGolemBuff {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("mob", "iron_golem_buff", "Iron golems are stronger and hunt players");
-
-	public static void addAttributes(AttributeSupplier.Builder builder) {
-		builder.add(Attributes.WATER_MOVEMENT_EFFICIENCY, 0.0);
-	}
 
 	public static void onSpawn(Mob mob, ServerLevel level) {
 		if (!FEATURE.enabled()) {
@@ -57,8 +52,12 @@ public final class IronGolemBuff {
 			return;
 		}
 
+		if (mob.level().isClientSide()) {
+			return;
+		}
+
 		AttributeInstance maxHealth = mob.getAttribute(Attributes.MAX_HEALTH);
-		if (maxHealth != null) {
+		if (maxHealth != null && maxHealth.getBaseValue() != 200.0) {
 			maxHealth.setBaseValue(200.0);
 			mob.setHealth(200.0f);
 		}
@@ -76,11 +75,6 @@ public final class IronGolemBuff {
 		AttributeInstance attackKnockback = mob.getAttribute(Attributes.ATTACK_KNOCKBACK);
 		if (attackKnockback != null) {
 			attackKnockback.setBaseValue(2.0);
-		}
-
-		AttributeInstance interactionRange = mob.getAttribute(Attributes.ENTITY_INTERACTION_RANGE);
-		if (interactionRange != null) {
-			interactionRange.setBaseValue(6.0);
 		}
 
 		AttributeInstance waterMovement = mob.getAttribute(Attributes.WATER_MOVEMENT_EFFICIENCY);

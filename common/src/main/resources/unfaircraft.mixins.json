@@ -16,7 +16,6 @@
     "entity.EndCrystalMixin",
     "entity.EnderDragonMixin",
     "entity.EnderManMixin",
-    "entity.IronGolemMixin",
     "entity.ItemEntityMixin",
     "entity.LivingEntityMixin",
     "entity.MobMixin",
