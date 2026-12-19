@@ -31,7 +31,6 @@ public abstract class MobMixin {
 		Mob mob = (Mob) (Object) this;
 		IronGolemBuff.onSpawn(mob, serverLevel);
 		MobSwarm.onSpawn(mob, serverLevel, difficulty, spawnType);
-		EnderDragonBuff.onSpawn(mob);
 	}
 
 	@Inject(
@@ -46,14 +45,6 @@ public abstract class MobMixin {
 			IronGolemBuff.initialiseAttributes(mob);
 			PassiveRetaliation.initialiseAttributes(mob);
 		}
-	}
-
-	@Inject(
-			method = "tick",
-			at = @At("TAIL")
-	)
-	private void unfaircraft$tickTail(CallbackInfo ci) {
-		EnderDragonBuff.tick((Mob) (Object) this);
 	}
 
 	@Inject(

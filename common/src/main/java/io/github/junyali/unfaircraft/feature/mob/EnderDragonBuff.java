@@ -4,13 +4,14 @@ import io.github.junyali.unfaircraft.Unfaircraft;
 import io.github.junyali.unfaircraft.config.Option;
 import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
-import net.minecraft.world.entity.boss.enderdragon.phases.DragonPhaseInstance;
 import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase;
+import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhaseManager;
+import net.minecraft.world.entity.player.Player;
 
 public final class EnderDragonBuff {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("mob", "ender_dragon_buff", "The ender dragon is tougher, faster and more aggressive");
@@ -18,54 +19,80 @@ public final class EnderDragonBuff {
 	private static final Option<Double> SPEED_MULTIPLIER = FEATURE.range("speed_multiplier", 2.5, 1.0, 10.0, "Multiplier for the dragon's speed");
 	private static final Option<Double> AGGRESSION_CHANCE = FEATURE.chance("aggression_chance", 0.02, "Chance (0-1) per tick for the dragon to switch to an attack");
 
-	public static void onSpawn(Mob mob) {
+	private static final ResourceLocation HEALTH_MODIFIER_ID = ResourceLocation.fromNamespaceAndPath(Unfaircraft.MOD_ID, "dragon_health");
+	private static final TargetingConditions TARGETING = TargetingConditions.forCombat().ignoreLineOfSight();
+
+	public static void tick(EnderDragon dragon) {
+		if (dragon.level().isClientSide || !dragon.isAlive()) {
+			return;
+		}
+
+		updateHealth(dragon);
+
 		if (!FEATURE.enabled()) {
 			return;
 		}
 
-		if (!(mob instanceof EnderDragon)) {
+		EnderDragonPhaseManager phaseManager = dragon.getPhaseManager();
+		EnderDragonPhase<?> phase = phaseManager.getCurrentPhase().getPhase();
+		if (phase != EnderDragonPhase.HOLDING_PATTERN && phase != EnderDragonPhase.LANDING_APPROACH) {
 			return;
 		}
 
-		AttributeInstance health = mob.getAttribute(Attributes.MAX_HEALTH);
-		if (health != null) {
-			health.addPermanentModifier(new AttributeModifier(
-					ResourceLocation.fromNamespaceAndPath(Unfaircraft.MOD_ID, "dragon_health"),
-					(HEALTH_MULTIPLIER.get().floatValue() * 100),
-					AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-			));
-			mob.setHealth(mob.getMaxHealth());
+		if (dragon.getRandom().nextFloat() >= AGGRESSION_CHANCE.get().floatValue()) {
+			return;
 		}
 
-		AttributeInstance speed = mob.getAttribute(Attributes.MOVEMENT_SPEED);
-		if (speed != null) {
-			speed.addPermanentModifier(new AttributeModifier(
-					ResourceLocation.fromNamespaceAndPath(Unfaircraft.MOD_ID, "dragon_speed"),
-					(SPEED_MULTIPLIER.get().floatValue()) - 1.0,
-					AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-			));
+		Player player = dragon.level().getNearestPlayer(TARGETING, dragon, dragon.getX(), dragon.getY(), dragon.getZ());
+		if (player == null) {
+			return;
+		}
+
+		if (phase == EnderDragonPhase.HOLDING_PATTERN) {
+			phaseManager.setPhase(EnderDragonPhase.STRAFE_PLAYER);
+			phaseManager.getPhase(EnderDragonPhase.STRAFE_PLAYER).setTarget(player);
+		} else {
+			phaseManager.setPhase(EnderDragonPhase.CHARGING_PLAYER);
+			phaseManager.getPhase(EnderDragonPhase.CHARGING_PLAYER).setTarget(player.position());
 		}
 	}
 
-	public static void tick(Mob mob) {
-		if (mob instanceof EnderDragon) {
-			if (!FEATURE.enabled()) {
-				return;
-			}
-
-			DragonPhaseInstance dragonPhaseInstance = ((EnderDragon) mob).getPhaseManager().getCurrentPhase();
-
-			if (dragonPhaseInstance.getPhase() == EnderDragonPhase.HOLDING_PATTERN) {
-				if (mob.getRandom().nextDouble() < AGGRESSION_CHANCE.get().floatValue()) {
-					((EnderDragon) mob).getPhaseManager().setPhase(EnderDragonPhase.STRAFE_PLAYER);
-				}
-			}
-
-			if (dragonPhaseInstance.getPhase() == EnderDragonPhase.LANDING_APPROACH) {
-				if (mob.getRandom().nextDouble() < AGGRESSION_CHANCE.get().floatValue()) {
-					((EnderDragon) mob).getPhaseManager().setPhase(EnderDragonPhase.CHARGING_PLAYER);
-				}
-			}
+	public static int extraSteps(EnderDragon dragon) {
+		if (!FEATURE.enabled()) {
+			return 0;
 		}
+
+		if (dragon.level().isClientSide || !dragon.isAlive() || dragon.getPhaseManager().getCurrentPhase().isSitting()) {
+			return 0;
+		}
+
+		double extra = SPEED_MULTIPLIER.get() - 1.0;
+		int steps = (int) extra;
+		return dragon.getRandom().nextDouble() < extra - steps ? steps + 1 : steps;
+	}
+
+	private static void updateHealth(EnderDragon dragon) {
+		AttributeInstance health = dragon.getAttribute(Attributes.MAX_HEALTH);
+		if (health == null) {
+			return;
+		}
+
+		AttributeModifier current = health.getModifier(HEALTH_MODIFIER_ID);
+		double amount = FEATURE.enabled() ? HEALTH_MULTIPLIER.get() - 1.0 : 0.0;
+		if ((current == null ? 0.0 : current.amount()) == amount) {
+			return;
+		}
+
+		float healthRatio = dragon.getHealth() / dragon.getMaxHealth();
+		health.removeModifier(HEALTH_MODIFIER_ID);
+		if (amount > 0.0) {
+			health.addPermanentModifier(new AttributeModifier(
+					HEALTH_MODIFIER_ID,
+					amount,
+					AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+			));
+		}
+
+		dragon.setHealth(dragon.getMaxHealth() * healthRatio);
 	}
 }
