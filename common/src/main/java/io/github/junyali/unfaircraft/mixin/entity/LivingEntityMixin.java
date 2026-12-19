@@ -3,8 +3,6 @@ package io.github.junyali.unfaircraft.mixin.entity;
 import io.github.junyali.unfaircraft.feature.combat.*;
 import io.github.junyali.unfaircraft.feature.food.CookedFoodDebuff;
 import io.github.junyali.unfaircraft.feature.food.FoodRot;
-import io.github.junyali.unfaircraft.feature.food.OvereatNausea;
-import io.github.junyali.unfaircraft.feature.food.SaturationDecay;
 import io.github.junyali.unfaircraft.feature.item.RandomDrop;
 import io.github.junyali.unfaircraft.feature.mob.EndCrystalBuff;
 import io.github.junyali.unfaircraft.feature.mob.MobRegen;
@@ -13,7 +11,6 @@ import io.github.junyali.unfaircraft.feature.mob.VillagerRetaliation;
 import io.github.junyali.unfaircraft.feature.player.DrunkJumping;
 import io.github.junyali.unfaircraft.feature.player.FallDamage;
 import io.github.junyali.unfaircraft.feature.player.SetFire;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -41,12 +38,6 @@ public abstract class LivingEntityMixin {
 
 	@Unique
 	private boolean unfaircraft$isSettingHealth = false;
-
-	@Unique
-	private int unfaircraft$hungerBeforeEat = -1;
-
-	@Unique
-	private final Map<ResourceLocation, Integer> unfaircraft$eatCounts = new HashMap<>();
 
 	@Inject(
 			method = "actuallyHurt",
@@ -124,30 +115,10 @@ public abstract class LivingEntityMixin {
 
 	@Inject(
 			method = "eat(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/food/FoodProperties;)Lnet/minecraft/world/item/ItemStack;",
-			at = @At("HEAD")
-	)
-	private void unfaircraft$eatHead(Level level, ItemStack stack, FoodProperties foodProperties, CallbackInfoReturnable<ItemStack> cir) {
-		unfaircraft$hungerBeforeEat = OvereatNausea.hungerBeforeEat(level, (LivingEntity) (Object) this, unfaircraft$hungerBeforeEat);
-	}
-
-	@Inject(
-			method = "eat(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/food/FoodProperties;)Lnet/minecraft/world/item/ItemStack;",
 			at = @At("RETURN")
 	)
 	private void unfaircraft$eatReturn(Level level, ItemStack stack, FoodProperties foodProperties, CallbackInfoReturnable<ItemStack> cir) {
-		LivingEntity self = (LivingEntity) (Object) this;
-		CookedFoodDebuff.onEat(level, self, stack);
-		unfaircraft$hungerBeforeEat = OvereatNausea.onEat(level, self, stack, foodProperties, unfaircraft$hungerBeforeEat);
-	}
-
-	@ModifyVariable(
-			method = "eat(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/food/FoodProperties;)Lnet/minecraft/world/item/ItemStack;",
-			at = @At("HEAD"),
-			argsOnly = true,
-			ordinal = 0
-	)
-	private FoodProperties unfaircraft$modifyFoodProperties(FoodProperties foodProperties) {
-		return SaturationDecay.modify((LivingEntity) (Object) this, foodProperties, unfaircraft$eatCounts);
+		CookedFoodDebuff.onEat(level, (LivingEntity) (Object) this, stack);
 	}
 
 	@ModifyVariable(
