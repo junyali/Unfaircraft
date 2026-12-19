@@ -4,34 +4,30 @@ import io.github.junyali.unfaircraft.feature.mob.SkeletonBuff;
 import net.minecraft.world.entity.monster.AbstractSkeleton;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Mixin(AbstractSkeleton.class)
 public abstract class AbstractSkeletonMixin {
-	@ModifyVariable(
+	@ModifyArg(
 			method = "performRangedAttack",
-			at = @At("STORE"),
-			ordinal = 0
+			at = @At(
+					value = "INVOKE",
+					target = "Lnet/minecraft/world/entity/projectile/AbstractArrow;shoot(DDDFF)V"
+			),
+			index = 4
 	)
-	private double unfaircraft$improveInaccuracyX(double inaccuracy) {
+	private float unfaircraft$modifyInaccuracy(float inaccuracy) {
 		return SkeletonBuff.modifyInaccuracy(inaccuracy);
 	}
 
-	@ModifyVariable(
-			method = "performRangedAttack",
-			at = @At("STORE"),
-			ordinal = 1
+	@ModifyArg(
+			method = "reassessWeaponGoal",
+			at = @At(
+					value = "INVOKE",
+					target = "Lnet/minecraft/world/entity/ai/goal/RangedBowAttackGoal;setMinAttackInterval(I)V"
+			)
 	)
-	private double unfaircraft$improveInaccuracyZ(double inaccuracy) {
-		return SkeletonBuff.modifyInaccuracy(inaccuracy);
-	}
-
-	@ModifyVariable(
-			method = "performRangedAttack",
-			at = @At("STORE"),
-			ordinal = 2
-	)
-	private double unfaircraft$improveInaccuracyY(double inaccuracy) {
-		return SkeletonBuff.modifyInaccuracy(inaccuracy);
+	private int unfaircraft$modifyAttackInterval(int attackInterval) {
+		return SkeletonBuff.modifyAttackInterval(attackInterval);
 	}
 }

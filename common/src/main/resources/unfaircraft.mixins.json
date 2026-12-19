@@ -24,7 +24,6 @@
     "entity.NeutralMobMixin",
     "entity.PathfinderMobMixin",
     "entity.PlayerMixin",
-    "entity.RangedAttackGoalMixin",
     "entity.ShulkerBulletMixin",
     "entity.TargetGoalMixin",
     "entity.VillagerMixin",
