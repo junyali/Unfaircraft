@@ -2,13 +2,11 @@ package io.github.junyali.unfaircraft.feature.mob;
 
 import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.DefaultAttributes;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.animal.Animal;
@@ -45,22 +43,17 @@ public final class PassiveRetaliation {
 		}
 	}
 
-	public static void initialiseAttributes(Mob mob) {
-		if (!FEATURE.enabled()) {
-			return;
-		}
-
-		if (!(mob instanceof Animal)) {
+	@SuppressWarnings("unchecked")
+	public static void repairAttackDamage(Mob mob) {
+		if (!(mob instanceof Animal) || mob.level().isClientSide()) {
 			return;
 		}
 
 		AttributeInstance attackDamage = mob.getAttribute(Attributes.ATTACK_DAMAGE);
-		if (attackDamage != null) {
-			attackDamage.setBaseValue(1.0);
+		double defaultDamage = DefaultAttributes.getSupplier((EntityType<? extends LivingEntity>) mob.getType()).getBaseValue(Attributes.ATTACK_DAMAGE);
+		if (attackDamage != null && attackDamage.getBaseValue() == 1.0 && defaultDamage != 1.0) {
+			attackDamage.setBaseValue(defaultDamage);
 		}
-
-		mob.goalSelector.addGoal(1, new MeleeAttackGoal((PathfinderMob) mob, 1.2D, true));
-		mob.targetSelector.addGoal(1, new HurtByTargetGoal((PathfinderMob) mob));
 	}
 
 	public static void registerGoals(Mob mob) {

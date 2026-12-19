@@ -43,7 +43,7 @@ public abstract class MobMixin {
 
 			Mob mob = (Mob) (Object) this;
 			IronGolemBuff.initialiseAttributes(mob);
-			PassiveRetaliation.initialiseAttributes(mob);
+			PassiveRetaliation.repairAttackDamage(mob);
 		}
 	}
 
