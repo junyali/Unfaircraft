@@ -26,6 +26,7 @@
     "entity.PlayerMixin",
     "entity.RangedAttackGoalMixin",
     "entity.ShulkerBulletMixin",
+    "entity.TargetGoalMixin",
     "entity.VillagerMixin",
     "entity.WanderingTraderMixin",
     "entity.ZombieMixin",
