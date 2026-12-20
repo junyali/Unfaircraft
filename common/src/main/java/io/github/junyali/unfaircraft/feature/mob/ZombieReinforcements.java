@@ -59,7 +59,7 @@ public final class ZombieReinforcements {
 					continue;
 				}
 
-				newZombie.moveTo(spawnPos.getX() + 0.5, spawnPos.getY() + 0.5, spawnPos.getZ() + 0.5);
+				newZombie.moveTo(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5);
 				if (level.noCollision(newZombie)) {
 					level.addFreshEntity(newZombie);
 					break;
