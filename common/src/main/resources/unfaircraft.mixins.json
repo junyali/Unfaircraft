@@ -39,7 +39,7 @@
     "misc.AnvilMenuMixin",
     "misc.FoodDataMixin",
     "misc.MerchantOfferMixin",
-    "world.CaveWorldCarverMixin",
+    "world.ChunkGeneratorMixin",
     "world.LootTableMixin",
     "world.OreFeatureMixin",
     "world.ScatteredOreFeatureMixin",

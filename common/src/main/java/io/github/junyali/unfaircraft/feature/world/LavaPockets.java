@@ -3,100 +3,88 @@ package io.github.junyali.unfaircraft.feature.world;
 import io.github.junyali.unfaircraft.config.Option;
 import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.RandomSource;
+import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.levelgen.LegacyRandomSource;
+import net.minecraft.world.level.levelgen.WorldgenRandom;
+import net.minecraft.world.level.material.Fluids;
+
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 public final class LavaPockets {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("world", "lava_pockets", "Extra lava pockets generate underground");
-	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.8, "Chance (0-1) for extra lava pockets to generate in a chunk");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.25, "Chance (0-1) per chunk for a lava pocket to generate underground");
 
-	private static boolean hasAdjacentSolidBlock(ChunkAccess chunkAccess, BlockPos blockPos) {
-		BlockPos[] adjacentPositions = {
-				blockPos.above(),
-				blockPos.below(),
-				blockPos.north(),
-				blockPos.south(),
-				blockPos.east(),
-				blockPos.west()
-		};
+	private static final int MIN_Y = -58;
+	private static final int MAX_Y = 20;
+	// just something random to keep generation rolls separate from vanilla's carvers
+	// LAVA in leetspeak hex because y not?
+	private static final long SEED_SALT = 0x1A7AL;
 
-		for (BlockPos adjacentPos : adjacentPositions) {
-			BlockState state = chunkAccess.getBlockState(adjacentPos);
-			if (state.canOcclude() && !state.is(Blocks.BEDROCK)) {
-				return true;
-			}
-		}
-
-		return false;
-	}
-
-	private static boolean isValidLavaPosition(ChunkAccess chunkAccess, BlockPos blockPos) {
-		BlockState state = chunkAccess.getBlockState(blockPos);
-		return (state.isAir() || state.canBeReplaced()) && hasAdjacentSolidBlock(chunkAccess, blockPos);
-	}
-
-	private static void generateLavaPocket(ChunkAccess chunkAccess, BlockPos centre, RandomSource random, int size) {
-		BlockState flowingLava = Blocks.LAVA.defaultBlockState().setValue(LiquidBlock.LEVEL, 0);
-
-		int radiusSquared = size * size;
-		for (int dx = -size; dx <= size; dx++) {
-			for (int dz = -size; dz <= size; dz++) {
-				for (int dy = -size; dy <= size; dy++) {
-					int distSquared = dx * dx + dz * dz + dy * dy;
-
-					if (distSquared <= radiusSquared && random.nextFloat() < 0.7f) {
-						BlockPos lavaPos = centre.offset(dx, dz, dy);
-						if (isValidLavaPosition(chunkAccess, lavaPos)) {
-							chunkAccess.setBlockState(lavaPos, flowingLava, false);
-						}
-					}
-				}
-			}
-		}
-	}
-
-	public static void onCarve(ChunkAccess chunkAccess, RandomSource random, ChunkPos chunkPos) {
+	public static void onDecorate(WorldGenLevel level, ChunkAccess chunk) {
 		if (!FEATURE.enabled()) {
 			return;
 		}
 
-		// js some random nums lol
-		long chunkSeed = (long) chunkPos.x * 123456789L + (long) chunkPos.z * 987654321;
-		RandomSource chunkRandom = RandomSource.create(chunkSeed);
+		if (level.getLevel().dimension() != Level.OVERWORLD) {
+			return;
+		}
 
-		if (chunkRandom.nextFloat() < CHANCE.get().floatValue()) {
-			int pocketCount = 1;
-			if (random.nextFloat() < 0.3f) pocketCount = 2;
-			if (random.nextFloat() < 0.1f) pocketCount = 3;
+		ChunkPos chunkPos = chunk.getPos();
+		WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(0L));
+		random.setLargeFeatureSeed(level.getSeed() ^ SEED_SALT, chunkPos.x, chunkPos.z);
+		if (random.nextFloat() >= CHANCE.get().floatValue()) {
+			return;
+		}
 
-			for (int i = 0; i < pocketCount; i++) {
-				int x = chunkPos.getMinBlockX() + random.nextInt(16);
-				int z = chunkPos.getMinBlockZ() + random.nextInt(16);
-				int y = random.nextInt(60) - 55;
-				if (random.nextFloat() < 0.7f) {
-					y = random.nextInt(40) - 50;
-				}
+		BlockPos centre = new BlockPos(
+				chunkPos.getBlockX(4 + random.nextInt(8)),
+				MIN_Y + random.nextInt(MAX_Y - MIN_Y + 1),
+				chunkPos.getBlockZ(4 + random.nextInt(8))
+		);
 
-				BlockPos centrePos = new BlockPos(x, y, z);
-
-				int size;
-				float sizeRoll = random.nextFloat();
-				if (sizeRoll < 0.6f) {
-					size = 1;
-				} else if (sizeRoll < 0.9f) {
-					size = 2;
-				} else {
-					size = 3;
-				}
-
-				if (isValidLavaPosition(chunkAccess, centrePos)) {
-					generateLavaPocket(chunkAccess, centrePos, random, size);
+		Set<BlockPos> shape = new HashSet<>();
+		int blobs = 2 + random.nextInt(2);
+		// just some simple maths :3
+		for (int i = 0; i < blobs; i++) {
+			BlockPos blobCentre = centre.offset(random.nextInt(3) - 1, random.nextInt(3) - 1, random.nextInt(3) - 1);
+			float radius = 1.5f + random.nextFloat();
+			for (BlockPos pos : BlockPos.betweenClosed(blobCentre.offset(-2, -2, -2), blobCentre.offset(2, 2, 2))) {
+				if (pos.distSqr(blobCentre) <= radius * radius) {
+					shape.add(pos.immutable());
 				}
 			}
 		}
+
+		List<BlockPos> sorted = shape.stream().sorted(Comparator.comparingInt(BlockPos::getY)).toList();
+		for (BlockPos pos: sorted) {
+			if (canPlace(level, pos)) {
+				level.setBlock(pos, Blocks.LAVA.defaultBlockState(), 2);
+				level.scheduleTick(pos, Fluids.LAVA, 0);
+			}
+		}
+	}
+
+	private static boolean canPlace(WorldGenLevel level, BlockPos pos) {
+		BlockState state = level.getBlockState(pos);
+		BlockPos below = pos.below();
+		BlockState floor = level.getBlockState(below);
+		boolean solidFloor = floor.isFaceSturdy(level, below, Direction.UP);
+
+		if (state.is(BlockTags.BASE_STONE_OVERWORLD)) {
+			return solidFloor || floor.getFluidState().is(FluidTags.LAVA);
+		}
+
+		return state.isAir() && solidFloor;
 	}
 }

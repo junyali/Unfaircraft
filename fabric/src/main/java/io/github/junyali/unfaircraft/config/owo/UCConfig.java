@@ -520,7 +520,7 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double chance = 0.8;
+		public double chance = 0.25;
 	}
 
 	public static class OreSwap {
