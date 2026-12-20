@@ -11,7 +11,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 
 public final class DaylightSpawns {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("mob", "daylight_spawns", "Hostile mobs may spawn in daylight");
-	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.02, "Chance (0-1) for a hostile mob to spawn where the rules would not allow it");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.02, "Chance (0-1) for a hostile mob to spawn where it is too bright, unless a torch or other block light reaches the spot");
 
 	public static boolean forceSpawn(ServerLevelAccessor levelAccessor, BlockPos blockPos, RandomSource random) {
 		if (!FEATURE.enabled()) {

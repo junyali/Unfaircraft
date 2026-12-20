@@ -16,7 +16,7 @@ import net.minecraft.world.entity.player.Player;
 public final class EnderDragonBuff {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("mob", "ender_dragon_buff", "The ender dragon is tougher, faster and more aggressive");
 	private static final Option<Double> HEALTH_MULTIPLIER = FEATURE.range("health_multiplier", 2.0, 1.0, 100.0, "Multiplier for the dragon's health");
-	private static final Option<Double> SPEED_MULTIPLIER = FEATURE.range("speed_multiplier", 2.5, 1.0, 10.0, "Multiplier for the dragon's speed");
+	private static final Option<Double> SPEED_MULTIPLIER = FEATURE.range("speed_multiplier", 2.5, 1.0, 10.0, "Multiplier for how fast the dragon flies and acts while in the air");
 	private static final Option<Double> AGGRESSION_CHANCE = FEATURE.chance("aggression_chance", 0.02, "Chance (0-1) per tick for the dragon to switch to an attack");
 
 	private static final ResourceLocation HEALTH_MODIFIER_ID = ResourceLocation.fromNamespaceAndPath(Unfaircraft.MOD_ID, "dragon_health");

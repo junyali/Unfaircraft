@@ -10,7 +10,7 @@ import org.jetbrains.annotations.Nullable;
 
 public final class MobDetection {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("mob", "mob_detection", "Mobs notice players from further away");
-	private static final Option<Double> RANGE_MULTIPLIER = FEATURE.range("range_multiplier", 4.0, 1.0, 64.0, "Multiplier for mob detection range");
+	private static final Option<Double> RANGE_MULTIPLIER = FEATURE.range("range_multiplier", 4.0, 1.0, 64.0, "Multiplier for the range at which mobs notice and keep chasing players");
 
 	public static void onFindTarget(Class<?> targetType, TargetingConditions conditions, double followDistance) {
 		if (!FEATURE.enabled()) {
