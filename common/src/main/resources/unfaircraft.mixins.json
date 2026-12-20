@@ -42,6 +42,7 @@
     "world.CaveWorldCarverMixin",
     "world.LootTableMixin",
     "world.OreFeatureMixin",
+    "world.ScatteredOreFeatureMixin",
     "world.ServerLevelMixin",
     "world.ServerPlayerGameModeMixin"
   ],

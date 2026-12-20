@@ -2,14 +2,10 @@ package io.github.junyali.unfaircraft.feature.world;
 
 import io.github.junyali.unfaircraft.config.Option;
 import io.github.junyali.unfaircraft.feature.UnfairFeature;
-import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 
 public final class OreSwap {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("world", "ore_swap", "Ores may generate as something less valuable");
@@ -64,33 +60,17 @@ public final class OreSwap {
 		}
 	}
 
-	public static void onPlace(FeaturePlaceContext<OreConfiguration> context) {
+	public static BlockState swap(BlockState state, RandomSource random) {
 		if (!FEATURE.enabled()) {
-			return;
+			return state;
 		}
 
-		BlockPos origin = context.origin();
-		WorldGenLevel level = context.level();
-		RandomSource random = context.random();
-
-		int searchRadius = 4;
-		for (int x = -searchRadius; x <= searchRadius; x++) {
-			for (int y = -searchRadius; y <= searchRadius; y++) {
-				for (int z = -searchRadius; z <= searchRadius; z++) {
-					BlockPos blockPos = origin.offset(x, y, z);
-					BlockState blockState = level.getBlockState(blockPos);
-					Block block = blockState.getBlock();
-
-					Block replacement = getReplacement(block);
-					if (replacement != null) {
-						float replacementChance = getReplacementChance(block);
-
-						if (random.nextFloat() < replacementChance) {
-							level.setBlock(blockPos, replacement.defaultBlockState(), 2);
-						}
-					}
-				}
-			}
+		Block block = state.getBlock();
+		Block replacement = getReplacement(block);
+		if (replacement == null) {
+			return state;
 		}
+
+		return random.nextFloat() < getReplacementChance(block) ? replacement.defaultBlockState() : state;
 	}
 }
