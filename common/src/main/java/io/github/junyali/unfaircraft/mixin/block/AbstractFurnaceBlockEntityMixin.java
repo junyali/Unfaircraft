@@ -33,6 +33,7 @@ public abstract class AbstractFurnaceBlockEntityMixin {
 		FurnaceTheft.onSmelt(level, blockEntity);
 	}
 
+	@SuppressWarnings("DataFlowIssue")
 	@Inject(
 			method = "serverTick",
 			at = @At("TAIL")

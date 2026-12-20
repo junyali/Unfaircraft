@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(PathfinderMob.class)
 public abstract class PathfinderMobMixin {
+	@SuppressWarnings("ConstantValue")
 	@Inject(
 			method = "checkSpawnRules",
 			at = @At("RETURN"),
