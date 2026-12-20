@@ -16,13 +16,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AbstractFurnaceBlockEntity.class)
 public abstract class AbstractFurnaceBlockEntityMixin {
 	@Shadow
-	int cookingProgress;
-
-	@Shadow
-	int cookingTotalTime;
+	int litTime;
 
 	@Unique
 	private int unfaircraft$continuousCookTime = 0;
+
+	@Inject(
+			method = "serverTick",
+			at = @At(
+					value = "INVOKE",
+					target = "Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;setRecipeUsed(Lnet/minecraft/world/item/crafting/RecipeHolder;)V",
+					shift = At.Shift.AFTER
+			)
+	)
+	private static void unfaircraft$smelt(Level level, BlockPos pos, BlockState state, AbstractFurnaceBlockEntity blockEntity, CallbackInfo ci) {
+		FurnaceTheft.onSmelt(level, blockEntity);
+	}
 
 	@Inject(
 			method = "serverTick",
@@ -30,7 +39,7 @@ public abstract class AbstractFurnaceBlockEntityMixin {
 	)
 	private static void unfaircraft$serverTick(Level level, BlockPos pos, BlockState state, AbstractFurnaceBlockEntity blockEntity, CallbackInfo ci) {
 		AbstractFurnaceBlockEntityMixin self = (AbstractFurnaceBlockEntityMixin) (Object) blockEntity;
-		self.cookingProgress = FurnaceTheft.tick(level, state, blockEntity, self.cookingProgress, self.cookingTotalTime);
+		self.litTime = FurnaceTheft.stealFuel(level, self.litTime);
 		self.unfaircraft$continuousCookTime = FurnaceExplosion.tick(level, pos, state, self.unfaircraft$continuousCookTime);
 	}
 }
