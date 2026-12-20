@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 
@@ -43,16 +44,26 @@ public final class ZombieReinforcements {
 		BlockPos zombiePos = zombie.blockPosition();
 
 		for (int i = 0; i < zombiesToSummon; i++) {
-			int offsetX = level.random.nextInt(summonRadius * 2 + 1) - summonRadius;
-			int offsetZ = level.random.nextInt(summonRadius * 2 + 1) - summonRadius;
-			int offsetY = level.random.nextInt(3) - 1;
-
-			BlockPos spawnPos = zombiePos.offset(offsetX, offsetY, offsetZ);
-
 			Zombie newZombie = EntityType.ZOMBIE.create(level);
-			if (newZombie != null) {
+			if (newZombie == null) {
+				return;
+			}
+
+			for (int attempt = 0; attempt < 8; attempt++) {
+				int offsetX = level.random.nextInt(summonRadius * 2 + 1) - summonRadius;
+				int offsetZ = level.random.nextInt(summonRadius * 2 + 1) - summonRadius;
+				int offsetY = level.random.nextInt(3) - 1;
+
+				BlockPos spawnPos = zombiePos.offset(offsetX, offsetY, offsetZ);
+				if (!SpawnPlacements.isSpawnPositionOk(EntityType.ZOMBIE, level, spawnPos)) {
+					continue;
+				}
+
 				newZombie.moveTo(spawnPos.getX() + 0.5, spawnPos.getY() + 0.5, spawnPos.getZ() + 0.5);
-				level.addFreshEntity(newZombie);
+				if (level.noCollision(newZombie)) {
+					level.addFreshEntity(newZombie);
+					break;
+				}
 			}
 		}
 	}
