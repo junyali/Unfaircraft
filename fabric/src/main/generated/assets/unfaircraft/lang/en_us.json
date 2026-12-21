@@ -351,7 +351,7 @@
   "text.config.unfaircraft.option.ladderSlip.enabled": "Enabled",
   "text.config.unfaircraft.option.ladderSlip.enabled.tooltip": "Players may slip off ladders",
   "text.config.unfaircraft.option.lavaPockets.chance": "Chance",
-  "text.config.unfaircraft.option.lavaPockets.chance.tooltip": "Chance (0-1) for extra lava pockets to generate in a chunk",
+  "text.config.unfaircraft.option.lavaPockets.chance.tooltip": "Chance (0-1) per chunk for a lava pocket to generate underground",
   "text.config.unfaircraft.option.lavaPockets.enabled": "Enabled",
   "text.config.unfaircraft.option.lavaPockets.enabled.tooltip": "Extra lava pockets generate underground",
   "text.config.unfaircraft.option.lootTroll.chance": "Chance",

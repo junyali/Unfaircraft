@@ -331,7 +331,7 @@
   "unfaircraft.config.world.hungry_chest.items_min": "Items Min",
   "unfaircraft.config.world.hungry_chest.items_min.tooltip": "Fewest items eaten at once",
   "unfaircraft.config.world.lava_pockets.chance": "Chance",
-  "unfaircraft.config.world.lava_pockets.chance.tooltip": "Chance (0-1) for extra lava pockets to generate in a chunk",
+  "unfaircraft.config.world.lava_pockets.chance.tooltip": "Chance (0-1) per chunk for a lava pocket to generate underground",
   "unfaircraft.config.world.lava_pockets.enabled": "Enabled",
   "unfaircraft.config.world.lava_pockets.enabled.tooltip": "Extra lava pockets generate underground",
   "unfaircraft.config.world.loot_troll.chance": "Chance",
