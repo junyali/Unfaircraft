@@ -10,10 +10,10 @@ import net.minecraft.world.level.Level;
 
 public final class BowMisfire {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("combat", "bow_misfire", "Bows may misfire or backfire");
-	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.5, "Chance (0-1) for a bow to not shoot");
-	private static final Option<Double> BACKFIRE_CHANCE = FEATURE.chance("backfire_chance", 0.4, "Chance (0-1) for a misfire to hurt the player");
-	private static final Option<Double> BACKFIRE_DAMAGE_MIN = FEATURE.range("backfire_damage_min", 2.0, 0.0, 1000.0, "Lowest backfire damage, in half hearts");
-	private static final Option<Double> BACKFIRE_DAMAGE_MAX = FEATURE.range("backfire_damage_max", 20.0, 0.0, 1000.0, "Highest backfire damage, in half hearts");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.15, "Chance (0-1) for a bow to not shoot");
+	private static final Option<Double> BACKFIRE_CHANCE = FEATURE.chance("backfire_chance", 0.3, "Chance (0-1) for a misfire to hurt the player");
+	private static final Option<Double> BACKFIRE_DAMAGE_MIN = FEATURE.range("backfire_damage_min", 1.0, 0.0, 1000.0, "Lowest backfire damage, in half hearts");
+	private static final Option<Double> BACKFIRE_DAMAGE_MAX = FEATURE.range("backfire_damage_max", 6.0, 0.0, 1000.0, "Highest backfire damage, in half hearts");
 
 	public static boolean onRelease(Level level, LivingEntity entity) {
 		if (!FEATURE.enabled()) {

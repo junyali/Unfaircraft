@@ -14,19 +14,19 @@ import net.minecraft.world.entity.monster.Phantom;
 
 public final class MobSwarm {
 	public static final UnfairFeature PHANTOM = UnfairFeature.of("mob", "phantom_swarm", "Phantoms spawn in bigger swarms");
-	private static final Option<Double> PHANTOM_CHANCE = PHANTOM.chance("chance", 0.8, "Chance (0-1) for a naturally spawned phantom to bring extras");
-	private static final Option<Integer> PHANTOM_MIN = PHANTOM.range("min", 3, 0, 16, "Fewest extra phantoms");
-	private static final Option<Integer> PHANTOM_MAX = PHANTOM.range("max", 6, 0, 16, "Most extra phantoms");
+	private static final Option<Double> PHANTOM_CHANCE = PHANTOM.chance("chance", 0.5, "Chance (0-1) for a naturally spawned phantom to bring extras");
+	private static final Option<Integer> PHANTOM_MIN = PHANTOM.range("min", 1, 0, 16, "Fewest extra phantoms");
+	private static final Option<Integer> PHANTOM_MAX = PHANTOM.range("max", 3, 0, 16, "Most extra phantoms");
 
 	public static final UnfairFeature GHAST = UnfairFeature.of("mob", "ghast_swarm", "Ghasts spawn in groups");
-	private static final Option<Double> GHAST_CHANCE = GHAST.chance("chance", 0.5, "Chance (0-1) for a naturally spawned ghast to bring extras");
-	private static final Option<Integer> GHAST_MIN = GHAST.range("min", 2, 0, 16, "Fewest extra ghasts");
-	private static final Option<Integer> GHAST_MAX = GHAST.range("max", 4, 0, 16, "Most extra ghasts");
+	private static final Option<Double> GHAST_CHANCE = GHAST.chance("chance", 0.35, "Chance (0-1) for a naturally spawned ghast to bring extras");
+	private static final Option<Integer> GHAST_MIN = GHAST.range("min", 1, 0, 16, "Fewest extra ghasts");
+	private static final Option<Integer> GHAST_MAX = GHAST.range("max", 2, 0, 16, "Most extra ghasts");
 
 	public static final UnfairFeature BLAZE = UnfairFeature.of("mob", "blaze_swarm", "Blaze spawners spawn extra blazes");
-	private static final Option<Double> BLAZE_CHANCE = BLAZE.chance("chance", 0.5, "Chance (0-1) for a blaze from a spawner to bring extras");
-	private static final Option<Integer> BLAZE_MIN = BLAZE.range("min", 2, 0, 16, "Fewest extra blazes");
-	private static final Option<Integer> BLAZE_MAX = BLAZE.range("max", 4, 0, 16, "Most extra blazes");
+	private static final Option<Double> BLAZE_CHANCE = BLAZE.chance("chance", 0.3, "Chance (0-1) for a blaze from a spawner to bring extras");
+	private static final Option<Integer> BLAZE_MIN = BLAZE.range("min", 1, 0, 16, "Fewest extra blazes");
+	private static final Option<Integer> BLAZE_MAX = BLAZE.range("max", 2, 0, 16, "Most extra blazes");
 
 	public static void onSpawn(Mob mob, ServerLevel level, DifficultyInstance difficulty, MobSpawnType spawnType) {
 		if (mob instanceof Phantom) {

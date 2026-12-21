@@ -10,10 +10,10 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public final class SetFire {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("player", "set_fire", "Standing near fire, lava or magma sets players alight");
-	private static final Option<Integer> RADIUS = FEATURE.range("radius", 3, 1, 16, "Distance in blocks to look for fire, lava and magma");
-	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.005, "Chance (0-1) per tick and nearby heat block for the player to catch fire");
+	private static final Option<Integer> RADIUS = FEATURE.range("radius", 2, 1, 16, "Distance in blocks to look for fire, lava and magma");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.002, "Chance (0-1) per tick and nearby heat block for the player to catch fire");
 	private static final Option<Integer> INITIAL_DURATION = FEATURE.range("initial_duration", 40, 20, 6000, "How long the player burns at first, in ticks");
-	private static final Option<Integer> DURATION_INCREASE = FEATURE.range("duration_increase", 20, 1, 6000, "Ticks of burning added per tick while on fire near a heat block");
+	private static final Option<Integer> DURATION_INCREASE = FEATURE.range("duration_increase", 2, 1, 6000, "Ticks of burning added per tick while on fire near a heat block");
 
 	public static void tick(LivingEntity entity) {
 		if (!FEATURE.enabled()) {

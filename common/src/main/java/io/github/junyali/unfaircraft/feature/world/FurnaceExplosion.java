@@ -11,8 +11,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public final class FurnaceExplosion {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("world", "furnace_explosion", "Furnaces left running may explode");
-	private static final Option<Integer> THRESHOLD = FEATURE.range("threshold", 1200, 0, 72000, "Ticks a furnace can stay lit before it may explode");
-	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.01, "Chance (0-1) per tick for an overheated furnace to explode");
+	private static final Option<Integer> THRESHOLD = FEATURE.range("threshold", 6000, 0, 72000, "Ticks a furnace can stay lit before it may explode");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.002, "Chance (0-1) per tick for an overheated furnace to explode");
 
 	public static int tick(Level level, BlockPos pos, BlockState state, int continuousCookTime) {
 		if (!FEATURE.enabled()) {

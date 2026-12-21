@@ -241,10 +241,10 @@ public class UCConfig {
 		public double chance = 0.1;
 
 		@RangeConstraint(min = 1, max = 100)
-		public int percentageMin = 3;
+		public int percentageMin = 10;
 
 		@RangeConstraint(min = 1, max = 100)
-		public int percentageMax = 5;
+		public int percentageMax = 20;
 
 		public boolean ignoreThorns = true;
 	}
@@ -263,7 +263,7 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double chance = 0.25;
+		public double chance = 0.2;
 	}
 
 	public static class SelfHit {
@@ -277,7 +277,7 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double chance = 0.2;
+		public double chance = 0.1;
 	}
 
 	public static class ShieldFail {
@@ -291,16 +291,16 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double chance = 0.5;
+		public double chance = 0.15;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double backfireChance = 0.4;
+		public double backfireChance = 0.3;
 
 		@RangeConstraint(min = 0.0, max = 1000.0)
-		public double backfireDamageMin = 2.0;
+		public double backfireDamageMin = 1.0;
 
 		@RangeConstraint(min = 0.0, max = 1000.0)
-		public double backfireDamageMax = 20.0;
+		public double backfireDamageMax = 6.0;
 	}
 
 	public static class BowWobble {
@@ -324,7 +324,7 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double chance = 0.15;
+		public double chance = 0.06;
 	}
 
 	public static class ArmourWear {
@@ -344,9 +344,9 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 1.0, max = 10.0)
-		public double fuseSpeedMultiplier = 5.0;
+		public double fuseSpeedMultiplier = 2.0;
 
-		@RangeConstraint(min = 1.0, max = 100.0)
+		@RangeConstraint(min = 1.0, max = 64.0)
 		public double explosionRadiusMultiplier = 1.5;
 	}
 
@@ -354,10 +354,10 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.01, max = 1.0)
-		public double accuracyMultiplier = 0.1;
+		public double accuracyMultiplier = 0.2;
 
 		@RangeConstraint(min = 0, max = 10)
-		public int attackSpeedIncrease = 2;
+		public int attackSpeedIncrease = 1;
 	}
 
 	public static class ZombieReinforcements {
@@ -381,49 +381,49 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 1.0, max = 64.0)
-		public double range = 16.0;
+		public double range = 8.0;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double chance = 1.0;
+		public double chance = 0.005;
 	}
 
 	public static class PhantomSwarm {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double chance = 0.8;
+		public double chance = 0.5;
 
 		@RangeConstraint(min = 0, max = 16)
-		public int min = 3;
+		public int min = 1;
 
 		@RangeConstraint(min = 0, max = 16)
-		public int max = 6;
+		public int max = 3;
 	}
 
 	public static class GhastSwarm {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double chance = 0.5;
+		public double chance = 0.35;
 
 		@RangeConstraint(min = 0, max = 16)
-		public int min = 2;
+		public int min = 1;
 
 		@RangeConstraint(min = 0, max = 16)
-		public int max = 4;
+		public int max = 2;
 	}
 
 	public static class BlazeSwarm {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double chance = 0.5;
+		public double chance = 0.3;
 
 		@RangeConstraint(min = 0, max = 16)
-		public int min = 2;
+		public int min = 1;
 
 		@RangeConstraint(min = 0, max = 16)
-		public int max = 4;
+		public int max = 2;
 	}
 
 	public static class MobRegen {
@@ -443,7 +443,7 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 1.0, max = 64.0)
-		public double rangeMultiplier = 4.0;
+		public double rangeMultiplier = 2.0;
 	}
 
 	public static class IronGolemBuff {
@@ -451,7 +451,7 @@ public class UCConfig {
 	}
 
 	public static class AlwaysAngry {
-		public boolean enabled = true;
+		public boolean enabled = false;
 	}
 
 	public static class PassiveRetaliation {
@@ -473,7 +473,7 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 1, max = 64)
-		public int multiplier = 3;
+		public int multiplier = 2;
 	}
 
 	public static class TraderScam {
@@ -500,10 +500,10 @@ public class UCConfig {
 		public double healthMultiplier = 2.0;
 
 		@RangeConstraint(min = 1.0, max = 10.0)
-		public double speedMultiplier = 2.5;
+		public double speedMultiplier = 1.6;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double aggressionChance = 0.02;
+		public double aggressionChance = 0.01;
 	}
 
 	public static class EndCrystalBuff {
@@ -513,7 +513,7 @@ public class UCConfig {
 		public double healingMultiplier = 3.0;
 
 		@RangeConstraint(min = 0.0, max = 64.0)
-		public double explosionRadius = 12.0;
+		public double explosionRadius = 8.0;
 	}
 
 	public static class LavaPockets {
@@ -527,26 +527,26 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double defaultChance = 0.3;
+		public double defaultChance = 0.2;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double goldChance = 0.4;
+		public double goldChance = 0.3;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double emeraldChance = 0.5;
+		public double emeraldChance = 0.4;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double diamondChance = 0.6;
+		public double diamondChance = 0.5;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double ancientDebrisChance = 0.5;
+		public double ancientDebrisChance = 0.35;
 	}
 
 	public static class LootTroll {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double chance = 0.05;
+		public double chance = 0.1;
 	}
 
 	public static class SaplingDeath {
@@ -577,7 +577,7 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double chance = 0.25;
+		public double chance = 0.05;
 
 		@RangeConstraint(min = 0.0, max = 32.0)
 		public double radius = 5.0;
@@ -593,13 +593,13 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double chance = 0.15;
+		public double chance = 0.05;
 
 		@RangeConstraint(min = 1, max = 64)
 		public int itemsMin = 1;
 
 		@RangeConstraint(min = 1, max = 64)
-		public int itemsMax = 32;
+		public int itemsMax = 16;
 	}
 
 	public static class FurnaceTheft {
@@ -609,17 +609,17 @@ public class UCConfig {
 		public double fuelTheftChance = 0.02;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double smeltTheftChance = 0.05;
+		public double smeltTheftChance = 0.01;
 	}
 
 	public static class FurnaceExplosion {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0, max = 72000)
-		public int threshold = 1200;
+		public int threshold = 6000;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double chance = 0.01;
+		public double chance = 0.002;
 	}
 
 	public static class DoorJam {
@@ -640,7 +640,7 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double chance = 0.05;
+		public double chance = 0.1;
 
 		@RangeConstraint(min = 1.0, max = 100.0)
 		public double multiplierMin = 2.0;
@@ -653,20 +653,20 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double slowdownFactor = 0.5;
+		public double slowdownFactor = 0.75;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double stopChance = 0.05;
+		public double stopChance = 0.005;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double reverseChance = 0.01;
+		public double reverseChance = 0.001;
 	}
 
 	public static class CaveIn {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double chance = 0.05;
+		public double chance = 0.005;
 	}
 
 	public static class MimicOre {
@@ -680,7 +680,7 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double chance = 0.05;
+		public double chance = 0.02;
 	}
 
 	public static class BreakFail {
@@ -715,21 +715,21 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double chance = 0.1;
+		public double chance = 0.02;
 	}
 
 	public static class UnstableGround {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0, decimalPlaces = 3)
-		public double chance = 0.005;
+		public double chance = 0.0003;
 	}
 
 	public static class MiningMorale {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double chance = 0.1;
+		public double chance = 0.25;
 	}
 
 	public static class ToolWear {
@@ -749,7 +749,7 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double chance = 0.3;
+		public double chance = 0.15;
 	}
 
 	public static class PotionBackfire {
@@ -770,7 +770,7 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0, decimalPlaces = 7)
-		public double chance = 0.0000005;
+		public double chance = 0.00001;
 	}
 
 	public static class EatFail {
@@ -803,17 +803,17 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 1.0, max = 10.0)
-		public double multiplier = 3.0;
+		public double multiplier = 2.0;
 	}
 
 	public static class FallDamage {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 256.0)
-		public double minDistance = 1.5;
+		public double minDistance = 2.0;
 
 		@RangeConstraint(min = 1.0, max = 100.0)
-		public double multiplier = 3.0;
+		public double multiplier = 2.0;
 	}
 
 	public static class LadderSlip {
@@ -835,22 +835,22 @@ public class UCConfig {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 1, max = 16)
-		public int radius = 3;
+		public int radius = 2;
 
 		@RangeConstraint(min = 0.0, max = 1.0, decimalPlaces = 3)
-		public double chance = 0.005;
+		public double chance = 0.002;
 
 		@RangeConstraint(min = 20, max = 6000)
 		public int initialDuration = 40;
 
 		@RangeConstraint(min = 1, max = 6000)
-		public int durationIncrease = 20;
+		public int durationIncrease = 2;
 	}
 
 	public static class RandomEvents {
 		public boolean enabled = false;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
-		public double chance = 0.05;
+		public double chance = 0.01;
 	}
 }

@@ -14,7 +14,7 @@ import java.util.Optional;
 
 public final class LootTroll {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("world", "loot_troll", "Structure chests may hold junk instead of loot");
-	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.05, "Chance (0-1) for structure loot to be replaced with junk");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.1, "Chance (0-1) for structure loot to be replaced with junk");
 
 	private static boolean isStructureLootTable(ResourceLocation lootTableId) {
 		String path = lootTableId.getPath();

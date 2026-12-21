@@ -20,7 +20,7 @@ import java.util.Set;
 
 public final class VeinCollapse {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("mining", "vein_collapse", "Ore veins may collapse when mined");
-	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.05, "Chance (0-1) for mining an ore to destroy the rest of its vein");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.02, "Chance (0-1) for mining an ore to destroy the rest of its vein");
 
 	public static void onBlockDestroyed(ServerLevel level, ServerPlayer player, BlockPos blockPos, BlockState state) {
 		if (!FEATURE.enabled()) {

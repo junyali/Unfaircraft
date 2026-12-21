@@ -5,7 +5,7 @@ import io.github.junyali.unfaircraft.feature.UnfairFeature;
 
 public final class HungerDrain {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("food", "hunger_drain", "Natural regeneration costs more hunger");
-	private static final Option<Double> MULTIPLIER = FEATURE.range("multiplier", 3.0, 1.0, 10.0, "Multiplier for the exhaustion natural regeneration causes");
+	private static final Option<Double> MULTIPLIER = FEATURE.range("multiplier", 2.0, 1.0, 10.0, "Multiplier for the exhaustion natural regeneration causes");
 
 	public static float modifyExhaustion(float exhaustion) {
 		if (!FEATURE.enabled()) {

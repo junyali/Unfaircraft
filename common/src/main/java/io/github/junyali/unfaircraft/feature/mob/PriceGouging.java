@@ -6,7 +6,7 @@ import net.minecraft.world.item.ItemStack;
 
 public final class PriceGouging {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("mob", "price_gouging", "Villagers and wandering traders charge more");
-	private static final Option<Integer> MULTIPLIER = FEATURE.range("multiplier", 3, 1, 64, "Multiplier for the first cost of every trade");
+	private static final Option<Integer> MULTIPLIER = FEATURE.range("multiplier", 2, 1, 64, "Multiplier for the first cost of every trade");
 
 	public static void modifyCost(ItemStack cost) {
 		if (!FEATURE.enabled()) {

@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public final class CaveIn {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("mining", "cave_in", "Mining deep underground may cause a cave-in");
-	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.05, "Chance (0-1) for breaking a block below Y 32 to bring down the ceiling");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.005, "Chance (0-1) for breaking a block below Y 32 to bring down the ceiling");
 
 	private static final int SCAN_HEIGHT = 16;
 

@@ -9,7 +9,7 @@ import net.minecraft.world.level.Level;
 
 public final class BedExplosion {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("world", "bed_explosion", "Beds may explode when used");
-	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.25, "Chance (0-1) for a bed to explode when used");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.05, "Chance (0-1) for a bed to explode when used");
 	private static final Option<Double> RADIUS = FEATURE.range("radius", 5.0, 0.0, 32.0, "Explosion power (TNT is 4)");
 	private static final Option<Double> FIRE_CHANCE = FEATURE.chance("fire_chance", 0.5, "Chance (0-1) for the explosion to set the player on fire");
 	private static final Option<Integer> FIRE_DURATION = FEATURE.range("fire_duration", 200, 0, 6000, "How long the player burns, in ticks");

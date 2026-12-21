@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 
 public final class ArmourFail {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("combat", "armour_fail", "Armour may fail to protect");
-	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.15, "Chance (0-1) per armour piece for it to fail when the player is hit");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.06, "Chance (0-1) per armour piece for it to fail when the player is hit");
 
 	public static float modifyDamage(LivingEntity entity, float damage) {
 		if (!FEATURE.enabled()) {

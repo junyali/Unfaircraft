@@ -9,8 +9,8 @@ import java.util.List;
 
 public final class EndermanAggro {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("mob", "enderman_aggro", "Endermen attack nearby players without being looked at");
-	private static final Option<Double> RANGE = FEATURE.range("range", 16.0, 1.0, 64.0, "Distance in blocks at which endermen notice players");
-	private static final Option<Double> CHANCE = FEATURE.chance("chance", 1.0, "Chance (0-1) per tick for an enderman to attack a nearby player");
+	private static final Option<Double> RANGE = FEATURE.range("range", 8.0, 1.0, 64.0, "Distance in blocks at which endermen notice players");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.005, "Chance (0-1) per tick for an enderman to attack a nearby player");
 
 	public static void tick(EnderMan enderman) {
 		if (!FEATURE.enabled()) {

@@ -6,7 +6,7 @@ import net.minecraft.world.entity.player.Player;
 
 public final class AttackExhaustion {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("combat", "attack_exhaustion", "Attacking may drain hunger");
-	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.2, "Chance (0-1) for an attack to cause extra exhaustion");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.1, "Chance (0-1) for an attack to cause extra exhaustion");
 
 	public static void onAttack(Player player) {
 		if (!FEATURE.enabled()) {

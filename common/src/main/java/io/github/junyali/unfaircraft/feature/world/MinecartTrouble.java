@@ -8,9 +8,9 @@ import net.minecraft.world.phys.Vec3;
 
 public final class MinecartTrouble {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("world", "minecart_trouble", "Minecarts are slow and may stop or reverse");
-	private static final Option<Double> SLOWDOWN_FACTOR = FEATURE.range("slowdown_factor", 0.5, 0.0, 1.0, "Multiplier for minecart top speed, lower = slower");
-	private static final Option<Double> STOP_CHANCE = FEATURE.chance("stop_chance", 0.05, "Chance (0-1) per tick for a minecart to stop");
-	private static final Option<Double> REVERSE_CHANCE = FEATURE.chance("reverse_chance", 0.01, "Chance (0-1) per tick for a minecart to reverse");
+	private static final Option<Double> SLOWDOWN_FACTOR = FEATURE.range("slowdown_factor", 0.75, 0.0, 1.0, "Multiplier for minecart top speed, lower = slower");
+	private static final Option<Double> STOP_CHANCE = FEATURE.chance("stop_chance", 0.005, "Chance (0-1) per tick for a minecart to stop");
+	private static final Option<Double> REVERSE_CHANCE = FEATURE.chance("reverse_chance", 0.001, "Chance (0-1) per tick for a minecart to reverse");
 
 	public static void tick(AbstractMinecart minecart, double maxSpeed) {
 		if (!FEATURE.enabled()) {

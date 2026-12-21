@@ -14,9 +14,9 @@ import java.util.List;
 
 public final class HungryChest {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("world", "hungry_chest", "Chests may eat their contents");
-	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.15, "Chance (0-1) for a chest to eat items when opened");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.05, "Chance (0-1) for a chest to eat items when opened");
 	private static final Option<Integer> ITEMS_MIN = FEATURE.range("items_min", 1, 1, 64, "Fewest items eaten at once");
-	private static final Option<Integer> ITEMS_MAX = FEATURE.range("items_max", 32, 1, 64, "Most items eaten at once");
+	private static final Option<Integer> ITEMS_MAX = FEATURE.range("items_max", 16, 1, 64, "Most items eaten at once");
 
 	public static void onOpen(ChestBlockEntity chest) {
 		if (!FEATURE.enabled()) {

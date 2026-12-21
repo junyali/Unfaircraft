@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 public final class FurnaceTheft {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("world", "furnace_theft", "Furnaces may waste fuel or ruin what they smelt");
 	private static final Option<Double> FUEL_THEFT_CHANCE = FEATURE.chance("fuel_theft_chance", 0.02, "Chance (0-1) per tick for a lit furnace to lose 10 ticks of burn time");
-	private static final Option<Double> SMELT_THEFT_CHANCE = FEATURE.chance("smelt_theft_chance", 0.05, "Chance (0-1) per smelted item for the furnace output to turn into one charcoal");
+	private static final Option<Double> SMELT_THEFT_CHANCE = FEATURE.chance("smelt_theft_chance", 0.01, "Chance (0-1) per smelted item for the furnace output to turn into one charcoal");
 
 	public static int stealFuel(Level level, int litTime) {
 		if (!FEATURE.enabled()) {

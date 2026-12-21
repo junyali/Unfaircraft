@@ -6,7 +6,7 @@ import net.minecraft.world.entity.player.Player;
 
 public final class CritFail {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("combat", "crit_fail", "Critical hits may fail");
-	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.25, "Chance (0-1) for a critical hit to do nothing");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.2, "Chance (0-1) for a critical hit to do nothing");
 
 	public static boolean onAttack(Player player) {
 		if (!FEATURE.enabled()) {

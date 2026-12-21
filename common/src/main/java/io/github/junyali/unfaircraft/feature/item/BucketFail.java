@@ -14,7 +14,7 @@ import org.jetbrains.annotations.Nullable;
 
 public final class BucketFail {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("item", "bucket_fail", "Water buckets may fail");
-	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.3, "Chance (0-1) for a water bucket to empty without placing water");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.15, "Chance (0-1) for a water bucket to empty without placing water");
 
 	@Nullable
 	public static InteractionResultHolder<ItemStack> onUse(Level level, Player player, InteractionHand hand) {

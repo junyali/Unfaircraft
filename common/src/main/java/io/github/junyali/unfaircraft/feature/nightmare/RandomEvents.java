@@ -24,7 +24,7 @@ import java.util.List;
 
 public final class RandomEvents {
 	public static final UnfairFeature FEATURE = UnfairFeature.disabledByDefault("nightmare", "random_events", "Random disasters strike players: TNT rain, lightning, armoured mobs, dropped inventories and launches");
-	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.05, "Chance (0-1) every second for an event to hit a random player");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.01, "Chance (0-1) every second for an event to hit a random player");
 
 	public static void tick(ServerLevel level) {
 		if (!FEATURE.enabled()) {

@@ -9,11 +9,11 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public final class OreSwap {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("world", "ore_swap", "Ores may generate as something less valuable");
-	private static final Option<Double> DEFAULT_CHANCE = FEATURE.chance("default_chance", 0.3, "Chance (0-1) per ore block to be swapped, for ores not listed here");
-	private static final Option<Double> GOLD_CHANCE = FEATURE.chance("gold_chance", 0.4, "Chance (0-1) per gold ore block to be swapped");
-	private static final Option<Double> EMERALD_CHANCE = FEATURE.chance("emerald_chance", 0.5, "Chance (0-1) per emerald ore block to be swapped");
-	private static final Option<Double> DIAMOND_CHANCE = FEATURE.chance("diamond_chance", 0.6, "Chance (0-1) per diamond ore block to be swapped");
-	private static final Option<Double> ANCIENT_DEBRIS_CHANCE = FEATURE.chance("ancient_debris_chance", 0.5, "Chance (0-1) per ancient debris block to be swapped");
+	private static final Option<Double> DEFAULT_CHANCE = FEATURE.chance("default_chance", 0.2, "Chance (0-1) per ore block to be swapped, for ores not listed here");
+	private static final Option<Double> GOLD_CHANCE = FEATURE.chance("gold_chance", 0.3, "Chance (0-1) per gold ore block to be swapped");
+	private static final Option<Double> EMERALD_CHANCE = FEATURE.chance("emerald_chance", 0.4, "Chance (0-1) per emerald ore block to be swapped");
+	private static final Option<Double> DIAMOND_CHANCE = FEATURE.chance("diamond_chance", 0.5, "Chance (0-1) per diamond ore block to be swapped");
+	private static final Option<Double> ANCIENT_DEBRIS_CHANCE = FEATURE.chance("ancient_debris_chance", 0.35, "Chance (0-1) per ancient debris block to be swapped");
 
 	private static Block getReplacement(Block block) {
 		if (block == Blocks.DIAMOND_ORE) return Blocks.COAL_ORE;

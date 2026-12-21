@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 
 public final class RandomDrop {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("item", "random_drop", "Players may fumble what they carry");
-	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.0000005, "Chance (0-1) per tick for a player to drop an item");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.00001, "Chance (0-1) per tick for a player to drop an item");
 
 	private static void dropItemAndPlaySound(Player player, ItemStack stack) {
 		player.drop(stack, true);

@@ -9,7 +9,7 @@ import net.minecraft.world.entity.player.Player;
 
 public final class MiningMorale {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("mining", "mining_morale", "Players underground get waves of mining fatigue");
-	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.1, "Chance (0-1) for mining fatigue, rolled every 30 to 120 seconds below Y 32");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.25, "Chance (0-1) for mining fatigue, rolled every 30 to 120 seconds below Y 32");
 
 	public static int tick(Player self, int fatigueTimer) {
 		if (!FEATURE.enabled()) {

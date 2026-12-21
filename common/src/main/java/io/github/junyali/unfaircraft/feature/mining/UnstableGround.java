@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public final class UnstableGround {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("mining", "unstable_ground", "The ground may break under moving players");
-	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.005, "Chance (0-1) per tick for the block under a moving player to break");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.0003, "Chance (0-1) per tick for the block under a moving player to break");
 
 	public static void tick(Player self) {
 		if (!FEATURE.enabled()) {

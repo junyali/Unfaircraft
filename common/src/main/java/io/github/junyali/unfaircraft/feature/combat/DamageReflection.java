@@ -9,8 +9,8 @@ import net.minecraft.world.entity.player.Player;
 public final class DamageReflection {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("combat", "damage_reflection", "Mobs may reflect part of a player's damage back at them");
 	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.1, "Chance (0-1) for a player's hit to be reflected");
-	private static final Option<Integer> PERCENTAGE_MIN = FEATURE.range("percentage_min", 3, 1, 100, "Lowest share of the damage to reflect, in percent");
-	private static final Option<Integer> PERCENTAGE_MAX = FEATURE.range("percentage_max", 5, 1, 100, "Highest share of the damage to reflect, in percent");
+	private static final Option<Integer> PERCENTAGE_MIN = FEATURE.range("percentage_min", 10, 1, 100, "Lowest share of the damage to reflect, in percent");
+	private static final Option<Integer> PERCENTAGE_MAX = FEATURE.range("percentage_max", 20, 1, 100, "Highest share of the damage to reflect, in percent");
 	private static final Option<Boolean> IGNORE_THORNS = FEATURE.flag("ignore_thorns", true, "Reflect as the original damage type instead of thorns damage");
 
 	public static void onHurt(LivingEntity entity, DamageSource damageSource, float damageAmount) {

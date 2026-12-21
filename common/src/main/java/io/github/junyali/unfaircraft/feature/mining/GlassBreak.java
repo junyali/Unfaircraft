@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public final class GlassBreak {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("mining", "glass_break", "Glass may shatter underfoot");
-	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.1, "Chance (0-1) for glass to break when sprinted or landed on");
+	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.02, "Chance (0-1) for glass to break when sprinted or landed on");
 
 	public static void onStepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
 		if (!FEATURE.enabled()) {

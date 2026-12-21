@@ -8,7 +8,7 @@ import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 public final class EndCrystalBuff {
 	public static final UnfairFeature FEATURE = UnfairFeature.of("mob", "end_crystal_buff", "End crystals heal the dragon faster and explode harder");
 	private static final Option<Double> HEALING_MULTIPLIER = FEATURE.range("healing_multiplier", 3.0, 0.0, 100.0, "Multiplier for the healing the dragon receives");
-	private static final Option<Double> EXPLOSION_RADIUS = FEATURE.range("explosion_radius", 12.0, 0.0, 64.0, "Explosion power of a destroyed crystal (vanilla is 6)");
+	private static final Option<Double> EXPLOSION_RADIUS = FEATURE.range("explosion_radius", 8.0, 0.0, 64.0, "Explosion power of a destroyed crystal (vanilla is 6)");
 
 	public static float explosionRadius(float radius) {
 		if (!FEATURE.enabled()) {
