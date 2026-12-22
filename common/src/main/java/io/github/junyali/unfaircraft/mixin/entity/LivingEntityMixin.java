@@ -125,7 +125,7 @@ public abstract class LivingEntityMixin {
 			ordinal = 0
 	)
 	private float unfaircraft$modifyArmourDamage(float damage, DamageSource damageSource) {
-		return ArmourFail.modifyDamage((LivingEntity) (Object) this, damage);
+		return ArmorFail.modifyDamage((LivingEntity) (Object) this, damage);
 	}
 
 	@Inject(
@@ -133,7 +133,7 @@ public abstract class LivingEntityMixin {
 			at = @At("HEAD")
 	)
 	private void unfaircraft$hurtArmour(DamageSource damageSource, float damage, CallbackInfo ci) {
-		ArmourWear.onHurtArmour((LivingEntity) (Object) this);
+		ArmorWear.onHurtArmor((LivingEntity) (Object) this);
 	}
 
 	@Inject(

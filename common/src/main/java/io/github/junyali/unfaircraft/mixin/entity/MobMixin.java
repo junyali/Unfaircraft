@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Mob.class)
 public abstract class MobMixin {
 	@Unique
-	private boolean unfaircraft$attributesInitialised = false;
+	private boolean unfaircraft$attributesInitialized = false;
 
 	@Inject(
 			method = "finalizeSpawn",
@@ -38,11 +38,11 @@ public abstract class MobMixin {
 			at = @At("HEAD")
 	)
 	private void unfaircraft$tickHead(CallbackInfo ci) {
-		if (!unfaircraft$attributesInitialised) {
-			unfaircraft$attributesInitialised = true;
+		if (!unfaircraft$attributesInitialized) {
+			unfaircraft$attributesInitialized = true;
 
 			Mob mob = (Mob) (Object) this;
-			IronGolemBuff.initialiseAttributes(mob);
+			IronGolemBuff.initializeAttributes(mob);
 			PassiveRetaliation.repairAttackDamage(mob);
 		}
 	}

@@ -39,10 +39,10 @@ public class UCConfig {
 	public TotemFail totemFail = new TotemFail();
 
 	@Nest
-	public ArmourFail armourFail = new ArmourFail();
+	public ArmorFail armorFail = new ArmorFail();
 
 	@Nest
-	public ArmourWear armourWear = new ArmourWear();
+	public ArmorWear armorWear = new ArmorWear();
 
 	@SectionHeader("mob")
 	@Nest
@@ -320,14 +320,14 @@ public class UCConfig {
 		public double chance = 0.15;
 	}
 
-	public static class ArmourFail {
+	public static class ArmorFail {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
 		public double chance = 0.06;
 	}
 
-	public static class ArmourWear {
+	public static class ArmorWear {
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)

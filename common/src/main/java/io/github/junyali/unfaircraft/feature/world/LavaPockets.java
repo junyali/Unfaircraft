@@ -47,7 +47,7 @@ public final class LavaPockets {
 			return;
 		}
 
-		BlockPos centre = new BlockPos(
+		BlockPos center = new BlockPos(
 				chunkPos.getBlockX(4 + random.nextInt(8)),
 				MIN_Y + random.nextInt(MAX_Y - MIN_Y + 1),
 				chunkPos.getBlockZ(4 + random.nextInt(8))
@@ -57,10 +57,10 @@ public final class LavaPockets {
 		int blobs = 2 + random.nextInt(2);
 		// just some simple maths :3
 		for (int i = 0; i < blobs; i++) {
-			BlockPos blobCentre = centre.offset(random.nextInt(3) - 1, random.nextInt(3) - 1, random.nextInt(3) - 1);
+			BlockPos blobCenter = center.offset(random.nextInt(3) - 1, random.nextInt(3) - 1, random.nextInt(3) - 1);
 			float radius = 1.5f + random.nextFloat();
-			for (BlockPos pos : BlockPos.betweenClosed(blobCentre.offset(-2, -2, -2), blobCentre.offset(2, 2, 2))) {
-				if (pos.distSqr(blobCentre) <= radius * radius) {
+			for (BlockPos pos : BlockPos.betweenClosed(blobCenter.offset(-2, -2, -2), blobCenter.offset(2, 2, 2))) {
+				if (pos.distSqr(blobCenter) <= radius * radius) {
 					shape.add(pos.immutable());
 				}
 			}

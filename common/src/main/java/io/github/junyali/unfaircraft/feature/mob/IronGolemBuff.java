@@ -43,7 +43,7 @@ public final class IronGolemBuff {
 		mob.setDropChance(EquipmentSlot.FEET, 0.0F);
 	}
 
-	public static void initialiseAttributes(Mob mob) {
+	public static void initializeAttributes(Mob mob) {
 		if (!FEATURE.enabled()) {
 			return;
 		}

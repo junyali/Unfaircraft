@@ -23,7 +23,7 @@ import net.minecraft.world.item.Items;
 import java.util.List;
 
 public final class RandomEvents {
-	public static final UnfairFeature FEATURE = UnfairFeature.disabledByDefault("nightmare", "random_events", "Random disasters strike players: TNT rain, lightning, armoured mobs, dropped inventories and launches");
+	public static final UnfairFeature FEATURE = UnfairFeature.disabledByDefault("nightmare", "random_events", "Random disasters strike players: TNT rain, lightning, armored mobs, dropped inventories and launches");
 	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.01, "Chance (0-1) every second for an event to hit a random player");
 
 	public static void tick(ServerLevel level) {
@@ -48,7 +48,7 @@ public final class RandomEvents {
 		switch (eventType) {
 			case 0 -> tntRain(level, randomPlayer);
 			case 1 -> instantSmite(level, randomPlayer);
-			case 2 -> spawnArmouredMobs(level, randomPlayer);
+			case 2 -> spawnArmoredMobs(level, randomPlayer);
 			case 3 -> inventoryDrop(randomPlayer);
 			case 4 -> launchPlayer(randomPlayer);
 		}
@@ -87,7 +87,7 @@ public final class RandomEvents {
 		}
 	}
 
-	private static ItemStack createRandomArmourPiece(RandomSource random, String pieceType) {
+	private static ItemStack createRandomArmorPiece(RandomSource random, String pieceType) {
 		Item[] helmets = {Items.LEATHER_HELMET, Items.CHAINMAIL_HELMET, Items.IRON_HELMET, Items.GOLDEN_HELMET, Items.DIAMOND_HELMET};
 		Item[] chestplates = {Items.LEATHER_CHESTPLATE, Items.CHAINMAIL_CHESTPLATE, Items.IRON_CHESTPLATE, Items.GOLDEN_CHESTPLATE, Items.DIAMOND_CHESTPLATE};
 		Item[] leggings = {Items.LEATHER_LEGGINGS, Items.CHAINMAIL_LEGGINGS, Items.IRON_LEGGINGS, Items.GOLDEN_LEGGINGS, Items.DIAMOND_LEGGINGS};
@@ -110,7 +110,7 @@ public final class RandomEvents {
 		return new ItemStack(weapons[random.nextInt(weapons.length)]);
 	}
 
-	private static void spawnArmouredMobs(ServerLevel level, Player player) {
+	private static void spawnArmoredMobs(ServerLevel level, Player player) {
 		BlockPos playerPos = player.blockPosition();
 
 		for (int i = 0; i < 8 + level.random.nextInt(8); i++) {
@@ -127,23 +127,23 @@ public final class RandomEvents {
 
 			int mobType = level.random.nextInt(4);
 			switch (mobType) {
-				case 0 -> spawnArmouredZombie(level, spawnPos);
-				case 1 -> spawnArmouredSkeleton(level, spawnPos);
-				case 2 -> spawnArmouredCreeper(level, spawnPos);
-				case 3 -> spawnArmouredSpider(level, spawnPos);
+				case 0 -> spawnArmoredZombie(level, spawnPos);
+				case 1 -> spawnArmoredSkeleton(level, spawnPos);
+				case 2 -> spawnArmoredCreeper(level, spawnPos);
+				case 3 -> spawnArmoredSpider(level, spawnPos);
 			}
 		}
 	}
 
-	private static void spawnArmouredZombie(ServerLevel level, BlockPos blockPos) {
+	private static void spawnArmoredZombie(ServerLevel level, BlockPos blockPos) {
 		Zombie zombie = EntityType.ZOMBIE.create(level);
 		if (zombie != null) {
 			zombie.setPos(blockPos.getX() + 0.5, blockPos.getY(), blockPos.getZ() + 0.5);
 
-			zombie.setItemSlot(EquipmentSlot.HEAD, createRandomArmourPiece(level.random, "helmet"));
-			zombie.setItemSlot(EquipmentSlot.CHEST, createRandomArmourPiece(level.random, "chestplate"));
-			zombie.setItemSlot(EquipmentSlot.LEGS, createRandomArmourPiece(level.random, "leggings"));
-			zombie.setItemSlot(EquipmentSlot.FEET, createRandomArmourPiece(level.random, "boots"));
+			zombie.setItemSlot(EquipmentSlot.HEAD, createRandomArmorPiece(level.random, "helmet"));
+			zombie.setItemSlot(EquipmentSlot.CHEST, createRandomArmorPiece(level.random, "chestplate"));
+			zombie.setItemSlot(EquipmentSlot.LEGS, createRandomArmorPiece(level.random, "leggings"));
+			zombie.setItemSlot(EquipmentSlot.FEET, createRandomArmorPiece(level.random, "boots"));
 			zombie.setItemSlot(EquipmentSlot.MAINHAND, createRandomWeapon(level.random));
 
 			zombie.setDropChance(EquipmentSlot.HEAD, 0.0f);
@@ -159,15 +159,15 @@ public final class RandomEvents {
 		}
 	}
 
-	private static void spawnArmouredSkeleton(ServerLevel level, BlockPos blockPos) {
+	private static void spawnArmoredSkeleton(ServerLevel level, BlockPos blockPos) {
 		Skeleton skeleton = EntityType.SKELETON.create(level);
 		if (skeleton != null) {
 			skeleton.setPos(blockPos.getX() + 0.5, blockPos.getY(), blockPos.getZ() + 0.5);
 
-			skeleton.setItemSlot(EquipmentSlot.HEAD, createRandomArmourPiece(level.random, "helmet"));
-			skeleton.setItemSlot(EquipmentSlot.CHEST, createRandomArmourPiece(level.random, "chestplate"));
-			skeleton.setItemSlot(EquipmentSlot.LEGS, createRandomArmourPiece(level.random, "leggings"));
-			skeleton.setItemSlot(EquipmentSlot.FEET, createRandomArmourPiece(level.random, "boots"));
+			skeleton.setItemSlot(EquipmentSlot.HEAD, createRandomArmorPiece(level.random, "helmet"));
+			skeleton.setItemSlot(EquipmentSlot.CHEST, createRandomArmorPiece(level.random, "chestplate"));
+			skeleton.setItemSlot(EquipmentSlot.LEGS, createRandomArmorPiece(level.random, "leggings"));
+			skeleton.setItemSlot(EquipmentSlot.FEET, createRandomArmorPiece(level.random, "boots"));
 
 			if (level.random.nextBoolean()) {
 				ItemStack bow = new ItemStack(Items.BOW);
@@ -189,7 +189,7 @@ public final class RandomEvents {
 		}
 	}
 
-	private static void spawnArmouredCreeper(ServerLevel level, BlockPos blockPos) {
+	private static void spawnArmoredCreeper(ServerLevel level, BlockPos blockPos) {
 		Creeper creeper = EntityType.CREEPER.create(level);
 		if (creeper != null) {
 			creeper.setPos(blockPos.getX() + 0.5, blockPos.getY(), blockPos.getZ() + 0.5);
@@ -205,7 +205,7 @@ public final class RandomEvents {
 		}
 	}
 
-	private static void spawnArmouredSpider(ServerLevel level, BlockPos blockPos) {
+	private static void spawnArmoredSpider(ServerLevel level, BlockPos blockPos) {
 		boolean isCaveSpider = level.random.nextFloat() < 0.3f;
 
 		Spider spider;

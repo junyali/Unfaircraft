@@ -42,15 +42,15 @@ public final class VeinCollapse {
 			while (!queue.isEmpty() && destroyed < 16) {
 				BlockPos current = queue.poll();
 				for (Direction direction : Direction.values()) {
-					BlockPos neighbour = current.relative(direction);
-					if (visited.contains(neighbour)) continue;
-					visited.add(neighbour);
-					BlockState neighbourState = level.getBlockState(neighbour);
-					if (!neighbourState.is(UnfaircraftTags.ORES)) continue;
-					level.removeBlock(neighbour, false);
-					level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, neighbour, Block.getId(neighbourState));
+					BlockPos neighbor = current.relative(direction);
+					if (visited.contains(neighbor)) continue;
+					visited.add(neighbor);
+					BlockState neighborState = level.getBlockState(neighbor);
+					if (!neighborState.is(UnfaircraftTags.ORES)) continue;
+					level.removeBlock(neighbor, false);
+					level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, neighbor, Block.getId(neighborState));
 					level.playSound(null, player.blockPosition(), SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 1.0F, 0.0F);
-					queue.add(neighbour);
+					queue.add(neighbor);
 					destroyed++;
 				}
 			}

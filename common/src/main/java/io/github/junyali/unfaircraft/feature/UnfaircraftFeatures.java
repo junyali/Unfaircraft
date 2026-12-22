@@ -26,8 +26,8 @@ public final class UnfaircraftFeatures {
 			BowMisfire.FEATURE,
 			BowWobble.FEATURE,
 			TotemFail.FEATURE,
-			ArmourFail.FEATURE,
-			ArmourWear.FEATURE,
+			ArmorFail.FEATURE,
+			ArmorWear.FEATURE,
 
 			CreeperBuff.FEATURE,
 			SkeletonBuff.FEATURE,
