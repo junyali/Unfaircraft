@@ -23,7 +23,7 @@ public final class EndCrystalBuff {
 			return false;
 		}
 
-		return entity instanceof EnderDragon;
+		return entity instanceof EnderDragon && !entity.level().isClientSide();
 	}
 
 	public static float boostedHealth(float previousHealth, float health) {

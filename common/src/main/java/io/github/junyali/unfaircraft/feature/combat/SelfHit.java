@@ -15,6 +15,10 @@ public final class SelfHit {
 			return;
 		}
 
+		if (player.level().isClientSide()) {
+			return;
+		}
+
 		if (player.level().random.nextFloat() < CHANCE.get().floatValue()) {
 			float damage = 1.0f + player.level().random.nextFloat() * 2.0f;
 			player.hurt(player.level().damageSources().generic(), damage);

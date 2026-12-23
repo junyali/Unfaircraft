@@ -13,6 +13,10 @@ public final class CritFail {
 			return false;
 		}
 
+		if (player.level().isClientSide()) {
+			return false;
+		}
+
 		boolean isCritical = player.getAttackStrengthScale(0.5f) > 0.9f &&
 				player.fallDistance > 0.0f &&
 				!player.onGround() &&

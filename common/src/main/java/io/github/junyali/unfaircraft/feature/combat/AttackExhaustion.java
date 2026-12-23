@@ -13,6 +13,10 @@ public final class AttackExhaustion {
 			return;
 		}
 
+		if (player.level().isClientSide()) {
+			return;
+		}
+
 		if (player.level().random.nextFloat() < CHANCE.get().floatValue()) {
 			player.causeFoodExhaustion(4.0f);
 		}
