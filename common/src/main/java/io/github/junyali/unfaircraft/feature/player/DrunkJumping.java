@@ -1,32 +1,35 @@
 package io.github.junyali.unfaircraft.feature.player;
 
+import io.github.junyali.unfaircraft.Unfaircraft;
 import io.github.junyali.unfaircraft.feature.UnfairFeature;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.phys.Vec3;
 
 public final class DrunkJumping {
 	public static final UnfairFeature FEATURE = UnfairFeature.disabledByDefault("player", "drunk_jumping", "Jump height is random");
+	private static final ResourceLocation MODIFIER_ID = ResourceLocation.fromNamespaceAndPath(Unfaircraft.MOD_ID, "drunk_jumping");
+	private static final double[] MULTIPLIERS = {1.0, 0.3, 0.8, 1.2, 1.5, 2.0};
 
 	public static void onJump(LivingEntity entity) {
-		if (!FEATURE.enabled()) {
+		if (!(entity instanceof Player) || entity.level().isClientSide()) {
 			return;
 		}
 
-		if (entity instanceof Player) {
-			Vec3 motion = entity.getDeltaMovement();
-			float jumpModification = 1.0f;
-
-			int random = entity.level().random.nextInt(6);
-			switch (random) {
-				case 1 -> jumpModification = 0.3f;
-				case 2 -> jumpModification = 0.8f;
-				case 3 -> jumpModification = 1.2f;
-				case 4 -> jumpModification = 1.5f;
-				case 5 -> jumpModification = 2.0f;
-			}
-
-			entity.setDeltaMovement(motion.x, motion.y * jumpModification, motion.z);
+		AttributeInstance jumpStrength = entity.getAttribute(Attributes.JUMP_STRENGTH);
+		if (jumpStrength == null) {
+			return;
 		}
+
+		if (!FEATURE.enabled()) {
+			jumpStrength.removeModifier(MODIFIER_ID);
+			return;
+		}
+
+		double multiplier = MULTIPLIERS[entity.level().random.nextInt(MULTIPLIERS.length)];
+		jumpStrength.addOrUpdateTransientModifier(new AttributeModifier(MODIFIER_ID, multiplier - 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 	}
 }
