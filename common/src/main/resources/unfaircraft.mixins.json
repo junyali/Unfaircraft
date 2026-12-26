@@ -39,6 +39,7 @@
     "item.ShieldItemMixin",
     "misc.AnvilMenuMixin",
     "misc.FoodDataMixin",
+    "misc.MinecraftServerMixin",
     "world.ChunkGeneratorMixin",
     "world.LootTableMixin",
     "world.OreFeatureMixin",

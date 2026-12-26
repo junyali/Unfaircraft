@@ -7,9 +7,6 @@ import io.wispforest.owo.config.annotation.*;
 @Sync(Option.SyncMode.OVERRIDE_CLIENT)
 @Config(name = "unfaircraft", wrapperName = "UnfaircraftOwoConfig")
 public class UCConfig {
-	@SectionHeader("general")
-	public boolean enableUnfairMode = true;
-
 	@SectionHeader("combat")
 	@Nest
 	public DamageReflection damageReflection = new DamageReflection();
@@ -235,6 +232,8 @@ public class UCConfig {
 	public RandomEvents randomEvents = new RandomEvents();
 
 	public static class DamageReflection {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -250,6 +249,8 @@ public class UCConfig {
 	}
 
 	public static class KnockbackReversal {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -260,6 +261,8 @@ public class UCConfig {
 	}
 
 	public static class CritFail {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -267,6 +270,8 @@ public class UCConfig {
 	}
 
 	public static class SelfHit {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -274,6 +279,8 @@ public class UCConfig {
 	}
 
 	public static class AttackExhaustion {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -281,6 +288,8 @@ public class UCConfig {
 	}
 
 	public static class ShieldFail {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -288,6 +297,8 @@ public class UCConfig {
 	}
 
 	public static class BowMisfire {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -304,6 +315,8 @@ public class UCConfig {
 	}
 
 	public static class BowWobble {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -314,6 +327,8 @@ public class UCConfig {
 	}
 
 	public static class TotemFail {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -321,6 +336,8 @@ public class UCConfig {
 	}
 
 	public static class ArmorFail {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -328,6 +345,8 @@ public class UCConfig {
 	}
 
 	public static class ArmorWear {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -341,6 +360,8 @@ public class UCConfig {
 	}
 
 	public static class CreeperBuff {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 1.0, max = 10.0)
@@ -351,6 +372,8 @@ public class UCConfig {
 	}
 
 	public static class SkeletonBuff {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.01, max = 1.0)
@@ -361,6 +384,8 @@ public class UCConfig {
 	}
 
 	public static class ZombieReinforcements {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -374,10 +399,14 @@ public class UCConfig {
 	}
 
 	public static class BabyZombie {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 	}
 
 	public static class EndermanAggro {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 1.0, max = 64.0)
@@ -388,6 +417,8 @@ public class UCConfig {
 	}
 
 	public static class PhantomSwarm {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -401,6 +432,8 @@ public class UCConfig {
 	}
 
 	public static class GhastSwarm {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -414,6 +447,8 @@ public class UCConfig {
 	}
 
 	public static class BlazeSwarm {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -427,6 +462,8 @@ public class UCConfig {
 	}
 
 	public static class MobRegen {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0, max = 72000)
@@ -440,6 +477,8 @@ public class UCConfig {
 	}
 
 	public static class MobDetection {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 1.0, max = 64.0)
@@ -447,18 +486,26 @@ public class UCConfig {
 	}
 
 	public static class IronGolemBuff {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 	}
 
 	public static class AlwaysAngry {
+		public boolean customize = false;
+
 		public boolean enabled = false;
 	}
 
 	public static class PassiveRetaliation {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 	}
 
 	public static class DaylightSpawns {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -466,10 +513,14 @@ public class UCConfig {
 	}
 
 	public static class VillagerRetaliation {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 	}
 
 	public static class PriceGouging {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 1, max = 64)
@@ -477,6 +528,8 @@ public class UCConfig {
 	}
 
 	public static class TraderScam {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -484,6 +537,8 @@ public class UCConfig {
 	}
 
 	public static class ShulkerBullets {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.1, max = 10.0)
@@ -494,6 +549,8 @@ public class UCConfig {
 	}
 
 	public static class EnderDragonBuff {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 1.0, max = 100.0)
@@ -507,6 +564,8 @@ public class UCConfig {
 	}
 
 	public static class EndCrystalBuff {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 100.0)
@@ -517,6 +576,8 @@ public class UCConfig {
 	}
 
 	public static class LavaPockets {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -524,6 +585,8 @@ public class UCConfig {
 	}
 
 	public static class OreSwap {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -543,6 +606,8 @@ public class UCConfig {
 	}
 
 	public static class LootTroll {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -550,6 +615,8 @@ public class UCConfig {
 	}
 
 	public static class SaplingDeath {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0, decimalPlaces = 3)
@@ -557,6 +624,8 @@ public class UCConfig {
 	}
 
 	public static class FarmlandRevert {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0, decimalPlaces = 3)
@@ -564,6 +633,8 @@ public class UCConfig {
 	}
 
 	public static class Weather {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -574,6 +645,8 @@ public class UCConfig {
 	}
 
 	public static class BedExplosion {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -590,6 +663,8 @@ public class UCConfig {
 	}
 
 	public static class HungryChest {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -603,6 +678,8 @@ public class UCConfig {
 	}
 
 	public static class FurnaceTheft {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -613,6 +690,8 @@ public class UCConfig {
 	}
 
 	public static class FurnaceExplosion {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0, max = 72000)
@@ -623,6 +702,8 @@ public class UCConfig {
 	}
 
 	public static class DoorJam {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -630,6 +711,8 @@ public class UCConfig {
 	}
 
 	public static class AnvilBreak {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -637,6 +720,8 @@ public class UCConfig {
 	}
 
 	public static class AnvilCost {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -650,6 +735,8 @@ public class UCConfig {
 	}
 
 	public static class MinecartTrouble {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -663,6 +750,8 @@ public class UCConfig {
 	}
 
 	public static class CaveIn {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -670,6 +759,8 @@ public class UCConfig {
 	}
 
 	public static class MimicOre {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -677,6 +768,8 @@ public class UCConfig {
 	}
 
 	public static class VeinCollapse {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -684,6 +777,8 @@ public class UCConfig {
 	}
 
 	public static class BreakFail {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -691,6 +786,8 @@ public class UCConfig {
 	}
 
 	public static class PlaceFail {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -698,6 +795,8 @@ public class UCConfig {
 	}
 
 	public static class SilkTouchFail {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -705,6 +804,8 @@ public class UCConfig {
 	}
 
 	public static class FortuneReversal {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -712,6 +813,8 @@ public class UCConfig {
 	}
 
 	public static class GlassBreak {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -719,6 +822,8 @@ public class UCConfig {
 	}
 
 	public static class UnstableGround {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0, decimalPlaces = 3)
@@ -726,6 +831,8 @@ public class UCConfig {
 	}
 
 	public static class MiningMorale {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -733,6 +840,8 @@ public class UCConfig {
 	}
 
 	public static class ToolWear {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -746,6 +855,8 @@ public class UCConfig {
 	}
 
 	public static class BucketFail {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -753,6 +864,8 @@ public class UCConfig {
 	}
 
 	public static class PotionBackfire {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -760,6 +873,8 @@ public class UCConfig {
 	}
 
 	public static class PickupVanish {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -767,6 +882,8 @@ public class UCConfig {
 	}
 
 	public static class RandomDrop {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0, decimalPlaces = 7)
@@ -774,6 +891,8 @@ public class UCConfig {
 	}
 
 	public static class EatFail {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -781,6 +900,8 @@ public class UCConfig {
 	}
 
 	public static class CookedFoodDebuff {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -788,18 +909,26 @@ public class UCConfig {
 	}
 
 	public static class OvereatNausea {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 	}
 
 	public static class SaturationDecay {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 	}
 
 	public static class FoodRot {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 	}
 
 	public static class HungerDrain {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 1.0, max = 10.0)
@@ -807,6 +936,8 @@ public class UCConfig {
 	}
 
 	public static class FallDamage {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 256.0)
@@ -817,6 +948,8 @@ public class UCConfig {
 	}
 
 	public static class LadderSlip {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 0.0, max = 1.0)
@@ -824,14 +957,20 @@ public class UCConfig {
 	}
 
 	public static class DrunkJumping {
+		public boolean customize = false;
+
 		public boolean enabled = false;
 	}
 
 	public static class BiomeHazards {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 	}
 
 	public static class SetFire {
+		public boolean customize = false;
+
 		public boolean enabled = true;
 
 		@RangeConstraint(min = 1, max = 16)
@@ -848,6 +987,8 @@ public class UCConfig {
 	}
 
 	public static class RandomEvents {
+		public boolean customize = false;
+
 		public boolean enabled = false;
 
 		@RangeConstraint(min = 0.0, max = 1.0)

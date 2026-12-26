@@ -14,8 +14,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class UnfaircraftFeatures {
-	public static final Option<Boolean> ENABLE_UNFAIR_MODE = new Option<>(List.of("general", "enable_unfair_mode"), "Master toggle for Unfaircraft", true, null, null);
-
 	public static final List<UnfairFeature> ALL = List.of(
 			DamageReflection.FEATURE,
 			KnockbackReversal.FEATURE,
@@ -100,7 +98,6 @@ public final class UnfaircraftFeatures {
 
 	public static List<Option<?>> options() {
 		List<Option<?>> options = new ArrayList<>();
-		options.add(ENABLE_UNFAIR_MODE);
 		for (UnfairFeature feature : ALL) {
 			options.addAll(feature.options());
 		}

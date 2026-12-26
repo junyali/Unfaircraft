@@ -33,9 +33,6 @@ public class UnfaircraftLanguageProvider extends FabricLanguageProvider {
 		translationBuilder.add("modmenu.descriptionTranslation." + Unfaircraft.MOD_ID, "Minecraft, but everything hates you");
 		translationBuilder.add("modmenu.summaryTranslation." + Unfaircraft.MOD_ID, "Minecraft, but everything hates you");
 
-		translationBuilder.add(PREFIX + ".section.general", "General");
-		translateOption(translationBuilder, UnfaircraftFeatures.ENABLE_UNFAIR_MODE);
-
 		for (String category : UnfaircraftFeatures.categories()) {
 			translationBuilder.add(PREFIX + ".section." + category, UnfaircraftFeatures.label(category));
 		}

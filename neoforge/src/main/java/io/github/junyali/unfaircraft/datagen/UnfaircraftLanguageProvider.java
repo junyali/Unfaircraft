@@ -32,9 +32,6 @@ public class UnfaircraftLanguageProvider extends LanguageProvider {
 		add(Unfaircraft.MOD_ID + ".configuration.section." + Unfaircraft.MOD_ID + ".server.toml.title", "Unfaircraft");
 		add(Unfaircraft.MOD_ID + ".configuration.section." + Unfaircraft.MOD_ID + ".server.toml", "Unfaircraft");
 
-		section("general", "General", "General Configuration");
-		option(UnfaircraftFeatures.ENABLE_UNFAIR_MODE);
-
 		for (String category : UnfaircraftFeatures.categories()) {
 			String label = UnfaircraftFeatures.label(category);
 			section(category, label, label + " Configuration");

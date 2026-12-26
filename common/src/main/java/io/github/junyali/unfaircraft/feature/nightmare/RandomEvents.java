@@ -1,6 +1,7 @@
 package io.github.junyali.unfaircraft.feature.nightmare;
 
 import io.github.junyali.unfaircraft.config.Option;
+import io.github.junyali.unfaircraft.difficulty.UnfaircraftDifficulty;
 import io.github.junyali.unfaircraft.feature.UnfairFeature;
 import io.github.junyali.unfaircraft.util.DelayedTasks;
 import net.minecraft.core.BlockPos;
@@ -23,7 +24,7 @@ import net.minecraft.world.item.Items;
 import java.util.List;
 
 public final class RandomEvents {
-	public static final UnfairFeature FEATURE = UnfairFeature.disabledByDefault("nightmare", "random_events", "Random disasters strike players: TNT rain, lightning, armored mobs, dropped inventories and launches");
+	public static final UnfairFeature FEATURE = UnfairFeature.of("nightmare", "random_events", "Random disasters strike players", UnfaircraftDifficulty.NIGHTMARE);
 	private static final Option<Double> CHANCE = FEATURE.chance("chance", 0.01, "Chance (0-1) every second for an event to hit a random player");
 
 	public static void tick(ServerLevel level) {
